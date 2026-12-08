@@ -245,3 +245,10 @@ AS $$
 $$;
 
 GRANT EXECUTE ON FUNCTION public.get_unit_content_summary() TO anon, authenticated;
+
+-- 8. Explicit Table & Sequence Grants
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT ON public.subjects, public.units, public.topics, public.notes, public.flashcards TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.test_attempts, public.attempt_answers, public.flashcard_progress, public.mistake_notebook TO authenticated;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;

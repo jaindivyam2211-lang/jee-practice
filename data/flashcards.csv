@@ -1,0 +1,9 @@
+subject,chapter,topic,front,back,diagram,display_order,checked,source_key
+Physics,Current Electricity,Ohm's Law & Drift Velocity,"How does drift velocity $v_d$ depend on relaxation time $\tau$?","$v_d = \frac{eE\tau}{m}$ (directly proportional to $\tau$ and electric field $E$).","",1,yes,fc-phy-ce-1
+Physics,Current Electricity,Kirchhoff's Laws & Wheatstone Bridge,"What is the balance condition of a Wheatstone bridge?","$\frac{R_1}{R_2} = \frac{R_3}{R_4}$, so no current flows through the galvanometer.","/diagrams/wheatstone-bridge.svg",2,yes,fc-phy-ce-2
+Physics,Laws of Motion,Friction & Inclined Planes,"At what angle of incline $\theta$ does a block just begin to slide?","Angle of repose: $\tan\theta = \mu_s$.","/diagrams/inclined-plane-fbd.svg",1,yes,fc-phy-lom-1
+Physics,Rotational Motion,Rolling Motion,"What is the total kinetic energy of a solid disc ($I = \frac{1}{2}mR^2$) in pure rolling?","$K = \frac{1}{2}mv_{\text{cm}}^2\left(1 + \frac{1}{2}\right) = \frac{3}{4}mv_{\text{cm}}^2$.","/diagrams/rolling-disc.svg",1,yes,fc-phy-rot-1
+Physics,Optics,Ray Optics,"State the spherical mirror formula and magnification.","$\frac{1}{v} + \frac{1}{u} = \frac{1}{f}$ and $m = -\frac{v}{u}$.","/diagrams/concave-mirror-ray.svg",1,yes,fc-phy-opt-1
+Physics,Atoms and Nuclei,Bohr Model & Hydrogen Spectrum,"What is the ground-state energy ($n=1$) of a hydrogen atom ($Z=1$)?","$E_1 = -13.6\text{ eV}$.","/diagrams/bohr-transitions.svg",1,yes,fc-phy-atom-1
+Chemistry,Equilibrium,Chemical Equilibrium & Le Chatelier's Principle,"Write the relationship between $K_p$ and $K_c$ for $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$.","$\Delta n_g = 2 - 4 = -2$, so $K_p = K_c (RT)^{-2}$.","",1,yes,fc-chem-eq-1
+Mathematics,Coordinate Geometry,Parabola,"What are the focus and directrix of $x^2 = 4ay$ ($a>0$)?","Focus is $(0, a)$ and directrix is $y = -a$.","/diagrams/parabola-vertex.svg",1,yes,fc-math-cg-1

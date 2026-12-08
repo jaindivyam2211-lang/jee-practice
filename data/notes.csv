@@ -1,0 +1,59 @@
+subject,chapter,topic,title,content,diagram,diagram_caption,display_order,checked,source_key
+Physics,Current Electricity,Ohm's Law & Drift Velocity,"Drift Velocity and Current Density","In a conductor of cross-sectional area $A$ with free electron density $n$, the drift velocity $v_d$ under an electric field $E$ is:
+
+$$v_d = \frac{e E \tau}{m}$$
+
+The macroscopic current $I$ and current density $J$ are related by:
+
+$$I = n e A v_d, \qquad J = \sigma E = \frac{E}{\rho}$$
+
+where $\tau$ is the average relaxation time and $\rho = \frac{m}{n e^2 \tau}$ is electrical resistivity.",,"",1,yes,note-phy-ce-1
+Physics,Current Electricity,Kirchhoff's Laws & Wheatstone Bridge,"Kirchhoff's Rules and Balanced Wheatstone Bridge","**Kirchhoff's Current Law (KCL):** At any junction, $\sum I_{\text{in}} = \sum I_{\text{out}}$ (conservation of charge).
+
+**Kirchhoff's Voltage Law (KVL):** Around any closed loop, $\sum \Delta V = 0$ (conservation of energy).
+
+For a Wheatstone bridge with resistors $R_1, R_2, R_3, R_4$, the galvanometer shows zero deflection when:
+
+$$\frac{R_1}{R_2} = \frac{R_3}{R_4}$$","/diagrams/wheatstone-bridge.svg","Balanced Wheatstone bridge condition",2,yes,note-phy-ce-2
+Physics,Laws of Motion,Friction & Inclined Planes,"Static and Kinetic Friction on an Incline","For a block of mass $m$ on a rough plane inclined at angle $\theta$, the normal reaction is $N = mg \cos\theta$.
+
+The limiting static friction is:
+
+$$f_{s,\max} = \mu_s N = \mu_s mg \cos\theta$$
+
+The block just begins to slide down when $\tan\theta \ge \mu_s$. Once sliding, kinetic friction acts opposite to motion with $f_k = \mu_k N$.","/diagrams/inclined-plane-fbd.svg","Free-body diagram on an inclined plane",1,yes,note-phy-lom-1
+Physics,Rotational Motion,Rolling Motion,"Kinematics and Energy of Pure Rolling","During pure rolling without slipping on a stationary surface, the contact point has zero instantaneous velocity:
+
+$$v_{\text{cm}} = \omega R, \qquad a_{\text{cm}} = \alpha R$$
+
+Total kinetic energy combines translation and rotation:
+
+$$K_{\text{total}} = \frac{1}{2} m v_{\text{cm}}^2 \left(1 + \frac{I}{mR^2}\right)$$","/diagrams/rolling-disc.svg","Pure rolling of a rigid disc",1,yes,note-phy-rot-1
+Physics,Optics,Ray Optics,"Mirror and Lens Formulae","Using the New Cartesian Sign Convention (distances measured from pole $P$ or optical centre $O$, with incident light along $+x$):
+
+$$\frac{1}{v} + \frac{1}{u} = \frac{1}{f} \quad (\text{spherical mirror})$$
+
+$$\frac{1}{v} - \frac{1}{u} = \frac{1}{f} \quad (\text{thin lens})$$
+
+Linear magnification is $m = -\frac{v}{u}$ for mirrors and $m = \frac{v}{u}$ for lenses.","/diagrams/concave-mirror-ray.svg","Concave mirror ray geometry",1,yes,note-phy-opt-1
+Physics,Atoms and Nuclei,Bohr Model & Hydrogen Spectrum,"Bohr Energy Levels and Transitions","In a hydrogen-like atom of atomic number $Z$, the energy of the $n^{\text{th}}$ stationary orbit is:
+
+$$E_n = -13.6\,\frac{Z^2}{n^2}\text{ eV}$$
+
+When an electron transitions from $n_2$ to $n_1$ ($n_2 > n_1$), the emitted photon wavelength satisfies:
+
+$$\frac{1}{\lambda} = R_H Z^2 \left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right)$$","/diagrams/bohr-transitions.svg","Hydrogen energy levels and Balmer transitions",1,yes,note-phy-atom-1
+Chemistry,Equilibrium,Chemical Equilibrium & Le Chatelier's Principle,"Equilibrium Constant and Haber Process","Consider the reversible ammonia synthesis reaction:
+
+$$\ce{N2(g) + 3H2(g) <=> 2NH3(g)} \qquad \Delta H = -92.4\text{ kJ mol}^{-1}$$
+
+The equilibrium constant in terms of partial pressures is:
+
+$$K_p = \frac{p_{\ce{NH3}}^2}{p_{\ce{N2}}\,p_{\ce{H2}}^3} = K_c (RT)^{\Delta n_g}$$
+
+Increasing pressure shifts equilibrium toward fewer gas moles ($\ce{NH3}$ formation).","/diagrams/benzene-resonance.svg","Sample organic resonance diagram for image rendering test",1,yes,note-chem-eq-1
+Mathematics,Coordinate Geometry,Parabola,"Standard Equation of a Parabola","For a parabola opening upward with vertex at $(0,0)$ and focus at $(0,a)$ ($a > 0$):
+
+$$x^2 = 4ay$$
+
+The directrix is the line $y = -a$, and the length of the latus rectum is $4a$.","/diagrams/parabola-vertex.svg","Parabola vertex, focus, and directrix",1,yes,note-math-cg-1

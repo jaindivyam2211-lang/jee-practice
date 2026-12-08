@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" fill="none">
+  <rect width="420" height="240" rx="12" fill="#f8fafc"/>
+  <line x1="50" y1="190" x2="370" y2="190" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="210" y1="30" x2="210" y2="215" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M 110 50 Q 210 330 310 50" stroke="#0284c7" stroke-width="2.5" fill="none"/>
+  <circle cx="210" cy="190" r="4" fill="#0f172a"/>
+  <text x="218" y="206" font-family="sans-serif" font-size="11" font-weight="600" fill="#0f172a">Vertex (0, 0)</text>
+  <circle cx="210" cy="145" r="4" fill="#0284c7"/>
+  <text x="220" y="149" font-family="sans-serif" font-size="11" font-weight="600" fill="#0369a1">Focus (0, a)</text>
+  <line x1="80" y1="210" x2="340" y2="210" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="344" y="214" font-family="sans-serif" font-size="11" fill="#dc2626">y = -a</text>
+</svg>
