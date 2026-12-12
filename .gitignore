@@ -34,3 +34,7 @@ __pycache__/
 /data/*.bak
 /data/*.bak2
 /data/*.pre-*
+
+# Generated paper assets (716 MB — backed up outside git, never commit)
+/public/question-cards/
+/public/mock-papers/
