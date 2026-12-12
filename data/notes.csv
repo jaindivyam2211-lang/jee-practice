@@ -57,3 +57,375 @@ Mathematics,Coordinate Geometry,Parabola,"Standard Equation of a Parabola","For 
 $$x^2 = 4ay$$
 
 The directrix is the line $y = -a$, and the length of the latus rectum is $4a$.","/diagrams/parabola-vertex.svg","Parabola vertex, focus, and directrix",1,yes,note-math-cg-1
+Physics,Physics and Measurement,Units and Dimensions,Physics and Measurement - Long Notes,"# Physics and Measurement
+
+## SI Units
+Base: m, kg, s, A, K, mol, cd.
+
+## Dimensions
+[M^a L^b T^c]. Velocity [M0 L1 T-1], Force [M1 L1 T-2], Energy [M1 L2 T-2].
+
+## Homogeneity
+Add only same dimensions.
+
+## Significant figures
+Non-zero + captive zeros + trailing after decimal.
+
+## Errors
+Absolute delta-a, relative delta-a/a, percent. Product/quotient: relative errors add.
+
+## Instruments
+Vernier, screw gauge - know least count.
+
+## Key formulas
+Planck h: [M L2 T-1].
+
+## Important questions
+1. Dimensional formula of h? [M L2 T-1]
+2. Check v=sqrt(2gh) dimensionally correct? Yes.
+",,,1,yes,physics-measurement-long
+Physics,Physics and Measurement,Units and Dimensions,Physics and Measurement - Short Notes,"# Short Notes
+- SI base: m,kg,s,A,K,mol,cd.
+- Dimensions [M^a L^b T^c].
+- Homogeneity: same dims only.
+- Sig figs: non-zero+captive+trailing.
+- Errors: abs, rel, %. Product: rel errors add.
+- Instruments: vernier, screw gauge.
+",,,2,yes,physics-measurement-short
+Physics,Kinematics,General,Kinematics - Long Notes,"# Kinematics
+## Motion in 1D
+- Displacement, velocity, acceleration.
+- Equations: v=u+at, s=ut+1/2 at^2, v^2=u^2+2as.
+## Motion in 2D
+- Projectile: range R=u^2 sin2theta/g, max height H=u^2 sin^2 theta/(2g), time of flight T=2u sin theta/g.
+## Relative motion
+- v_AB = v_A - v_B.
+## Important questions
+1. Max range at 45 deg.
+2. Time to reach max height for u=20, theta=30: 1s.
+",,,1,yes,kinematics-long
+Physics,Kinematics,General,Kinematics - Short Notes,"# Kinematics short
+- v=u+at; s=ut+0.5at^2; v^2=u^2+2as.
+- Projectile: R=u^2 sin2θ/g; H=u^2 sin²θ/2g; T=2u sinθ/g.
+- Relative velocity v_AB=v_A-v_B.
+",,,2,yes,kinematics-short
+Physics,Laws of Motion,General,Laws of Motion - Long Notes,"# Laws of Motion
+## Newton's laws
+1. Inertia. 2. F=ma. 3. Action-reaction.
+## Friction
+- Static f_s <= mu_s N; kinetic f_k = mu_k N.
+## Momentum
+- p=mv; impulse = change in momentum.
+## Circular motion
+- Centripetal a = v^2/r = omega^2 r.
+## Important questions
+1. Block on incline: a = g(sinθ - mu cosθ).
+",,,1,yes,laws-of-motion-long
+Physics,Laws of Motion,General,Laws of Motion - Short Notes,"# Laws short
+- F=ma; friction static/kinetic.
+- Momentum p=mv; impulse.
+- Centripetal a=v^2/r.
+",,,2,yes,laws-of-motion-short
+Physics,"Work, Energy, and Power",General,Work Energy Power - Long Notes,"# Work Energy Power
+## Work
+- W = F·d cosθ.
+## Kinetic energy
+- K = 1/2 mv^2.
+## Work-energy theorem
+- W_net = ΔK.
+## Potential energy
+- PE = mgh (gravitational), 1/2 kx^2 (spring).
+## Conservation of energy
+- E = K+U constant (conservative forces).
+## Power
+- P = W/t = F·v.
+## Important questions
+1. Spring compression by mass m: x = sqrt(2mgh/k).
+",,,1,yes,"work,-energy,-and-power-long"
+Physics,"Work, Energy, and Power",General,Work Energy Power - Short Notes,"# WEP short
+- W=F d cosθ; K=0.5mv^2; W_net=ΔK.
+- PE=mgh, 0.5kx^2; energy conserved.
+- P=F v.
+",,,2,yes,"work,-energy,-and-power-short"
+Physics,Rotational Motion,General,Rotational Motion - Long Notes,"# Rotational Motion
+## Angular quantities
+- θ, ω, α. ω=2π/T, α=dω/dt.
+## Moment of inertia
+- I = Σ mr². Ring MR², disc MR²/2, rod ML²/12.
+## Torque
+- τ = r×F = Iα.
+## Angular momentum
+- L = Iω; conserved if τ=0.
+## Rolling
+- v = Rω; KE = 1/2 mv² + 1/2 Iω².
+## Important questions
+1. Moment of inertia of solid sphere: 2MR²/5.
+",,,1,yes,rotational-motion-long
+Physics,Rotational Motion,General,Rotational Motion - Short Notes,"# Rotational short
+- τ=Iα; L=Iω conserved.
+- Ring MR², disc MR²/2, rod ML²/12, sphere 2MR²/5.
+- Rolling: v=Rω.
+",,,2,yes,rotational-motion-short
+Physics,Gravitation,General,Gravitation - Long Notes,"# Gravitation
+## Newton's law
+- F = G m1 m2 / r².
+## g variation
+- g = GM/R². With altitude: g' = g/(1+h/R)². With depth: g' = g(1-d/R).
+## Orbital velocity
+- v = sqrt(GM/r). Period T = 2π sqrt(r³/GM).
+## Escape velocity
+- v_e = sqrt(2GM/R).
+## Kepler's laws
+- Areas equal in equal times; T² ∝ a³.
+## Important questions
+1. Escape velocity from Earth: 11.2 km/s.
+",,,1,yes,gravitation-long
+Physics,Gravitation,General,Gravitation - Short Notes,"# Gravitation short
+- F=Gm1m2/r²; g=GM/R².
+- Orbital v=sqrt(GM/r); T=2π sqrt(r³/GM).
+- Escape v=sqrt(2GM/R)=11.2 km/s.
+- Kepler: T²∝a³.
+",,,2,yes,gravitation-short
+Physics,Properties of Solids and Liquids,General,Solids Liquids - Long Notes,"# Properties of Solids and Liquids
+## Elasticity
+- Young's modulus Y = stress/strain.
+## Surface tension
+- T = F/l; capillary rise h = 2T cosθ/(ρ g r).
+## Viscosity
+- Stokes: F = 6π η r v. Terminal velocity.
+## Bernoulli
+- P + 1/2 ρv² + ρgh = const.
+## Important questions
+1. Capillary rise in water: h=2T/(ρ g r) for θ=0.
+",,,1,yes,properties-of-solids-and-liquids-long
+Physics,Properties of Solids and Liquids,General,Solids Liquids - Short Notes,"# Solids/Liquids short
+- Y=stress/strain; T=F/l.
+- Capillary h=2T cosθ/(ρgr).
+- Stokes F=6πηrv.
+- Bernoulli: P+0.5ρv²+ρgh=const.
+",,,2,yes,properties-of-solids-and-liquids-short
+Physics,Thermodynamics,General,Thermodynamics - Long Notes,"# Thermodynamics
+## Laws
+- 0th: thermal equilibrium. 1st: ΔU = Q - W. 2nd: entropy increases.
+## Processes
+- Isothermal: PV=const, Q=W. Adiabatic: PV^γ=const, Q=0.
+- Isochoric: W=0, Q=ΔU. Isobaric: Q=ΔU+PΔV.
+## Efficiency
+- Carnot η = 1 - T_c/T_h.
+## Important questions
+1. Adiabatic relation: TV^(γ-1)=const.
+",,,1,yes,thermodynamics-long
+Physics,Thermodynamics,General,Thermodynamics - Short Notes,"# Thermo short
+- 1st: ΔU=Q-W. 2nd: entropy↑.
+- Isothermal PV=const; Adiabatic PV^γ=const.
+- Carnot η=1-Tc/Th.
+",,,2,yes,thermodynamics-short
+Physics,Kinetic Theory of Gases,General,Kinetic Theory - Long Notes,"# Kinetic Theory of Gases
+## Ideal gas
+- PV = nRT.
+## Kinetic theory
+- P = 1/3 ρ v_rms². v_rms = sqrt(3RT/M).
+## Degrees of freedom
+- f: mono 3, di 5, poly 6. C_v = f/2 R, C_p = C_v + R.
+## Mean free path
+- λ = kT/(√2 π d² P).
+## Important questions
+1. v_rms of O2 at 300K: ~483 m/s.
+",,,1,yes,kinetic-theory-of-gases-long
+Physics,Kinetic Theory of Gases,General,Kinetic Theory - Short Notes,"# KT short
+- PV=nRT; v_rms=sqrt(3RT/M).
+- f: mono3, di5, poly6; Cv=f/2 R.
+- λ=kT/(√2πd²P).
+",,,2,yes,kinetic-theory-of-gases-short
+Physics,Oscillations and Waves,General,Oscillations Waves - Long Notes,"# Oscillations and Waves
+## SHM
+- x = A cos(ωt+φ); ω=2π/T=sqrt(k/m).
+- Energy: E=1/2 kA².
+## Damped/forced
+- Resonance when driving freq = natural freq.
+## Waves
+- v = fλ. Transverse/longitudinal.
+## Standing waves
+- Strings: L = nλ/2. Pipes: open L=nλ/2, closed L=(2n-1)λ/4.
+## Doppler
+- f' = f (v±v_o)/(v∓v_s).
+## Important questions
+1. Time period of spring-mass: T=2π sqrt(m/k).
+",,,1,yes,oscillations-and-waves-long
+Physics,Oscillations and Waves,General,Oscillations Waves - Short Notes,"# Osc/Waves short
+- SHM: x=A cosωt, ω=sqrt(k/m), T=2π/ω.
+- v=fλ; strings L=nλ/2.
+- Doppler f'=f(v±vo)/(v∓vs).
+",,,2,yes,oscillations-and-waves-short
+Physics,Electrostatics,General,Electrostatics - Long Notes,"# Electrostatics
+## Coulomb
+- F = k q1 q2 / r².
+## Electric field
+- E = F/q. Point charge E = kq/r².
+## Gauss law
+- ∮E·dA = Q_enc/ε0.
+## Potential
+- V = kq/r. E = -dV/dr.
+## Capacitance
+- C = Q/V. Parallel plate C = ε0 A/d.
+## Important questions
+1. Field inside conductor: 0.
+",,,1,yes,electrostatics-long
+Physics,Electrostatics,General,Electrostatics - Short Notes,"# Electrostatics short
+- F=kq1q2/r²; E=kq/r².
+- Gauss: ∮E·dA=Q/ε0.
+- V=kq/r; C=ε0A/d.
+",,,2,yes,electrostatics-short
+Physics,Current Electricity,General,Current Electricity - Long Notes,"# Current Electricity
+## Ohm's law
+- V = IR.
+## Resistance
+- R = ρ L/A. Temperature: R = R0(1+αΔT).
+## Kirchhoff
+- Junction: ΣI=0. Loop: ΣV=0.
+## Wheatstone
+- Balanced: P/Q = R/S.
+## Power
+- P = VI = I²R = V²/R.
+## Important questions
+1. Wheatstone balance condition P/Q=R/S.
+",,,1,yes,current-electricity-long
+Physics,Current Electricity,General,Current Electricity - Short Notes,"# Current short
+- V=IR; R=ρL/A.
+- Kirchhoff junction/loop.
+- Wheatstone P/Q=R/S.
+- Power P=VI.
+",,,2,yes,current-electricity-short
+Physics,Magnetic Effects of Current and Magnetism,General,Magnetism - Long Notes,"# Magnetism
+## Biot-Savart
+- dB = μ0/4π (I dl×r̂)/r².
+## Ampere
+- ∮B·dl = μ0 I_enc.
+## Force on charge
+- F = q(v×B).
+## Force on wire
+- F = I L×B.
+## Magnetic moment
+- m = I A. Torque = m×B.
+## Important questions
+- Field of long straight wire: B=μ0 I/(2πr).
+",,,1,yes,magnetic-effects-of-current-and-magnetism-long
+Physics,Magnetic Effects of Current and Magnetism,General,Magnetism - Short Notes,"# Magnetism short
+- Biot-Savart, Ampere.
+- F=qvB sinθ; F=ILB sinθ.
+- B=μ0 I/(2πr) (wire).
+",,,2,yes,magnetic-effects-of-current-and-magnetism-short
+Physics,Electromagnetic Induction and Alternating Currents,General,EMI AC - Long Notes,"# EMI and AC
+## Faraday
+- ε = -dΦ/dt. Lenz's law.
+## Inductance
+- L = Φ/I. Energy = 1/2 L I².
+## AC
+- V = V0 sinωt. I_rms = I0/√2.
+## Impedance
+- Z = sqrt(R²+(XL-XC)²). Resonance XL=XC.
+## Transformer
+- Vs/Vp = Ns/Np.
+## Important questions
+1. Resonance frequency f=1/(2π√LC).
+",,,1,yes,electromagnetic-induction-and-alternating-currents-long
+Physics,Electromagnetic Induction and Alternating Currents,General,EMI AC - Short Notes,"# EMI/AC short
+- ε=-dΦ/dt; L=Φ/I.
+- I_rms=I0/√2.
+- Z=sqrt(R²+(XL-XC)²); resonance XL=XC.
+- Transformer Vs/Vp=Ns/Np.
+",,,2,yes,electromagnetic-induction-and-alternating-currents-short
+Physics,Electromagnetic Waves,General,EM Waves - Long Notes,"# Electromagnetic Waves
+- Speed c = 1/√(μ0 ε0) = 3×10^8 m/s.
+- E and B perpendicular, in phase.
+- Energy density u = ε0 E² = B²/μ0.
+- Spectrum: radio, microwave, IR, visible, UV, X, gamma.
+## Important questions
+1. Speed of EM waves in vacuum: 3×10^8 m/s.
+",,,1,yes,electromagnetic-waves-long
+Physics,Electromagnetic Waves,General,EM Waves - Short Notes,"# EM waves short
+- c=3e8 m/s; E⊥B.
+- u=ε0 E².
+",,,2,yes,electromagnetic-waves-short
+Physics,Optics,General,Optics - Long Notes,"# Optics
+## Reflection
+- 1/f = 1/v + 1/u (mirror). Magnification m=-v/u.
+## Refraction
+- Snell: n1 sin i = n2 sin r. n = c/v.
+## Lens
+- 1/f = 1/v - 1/u. Power P=1/f (dioptre).
+## Interference (Young)
+- Fringe width β = λD/d. Path diff = nλ (bright).
+## Diffraction
+- Single slit: a sinθ = nλ.
+## Important questions
+1. Lens formula with u=-30, f=10 → v=15 cm.
+",,,1,yes,optics-long
+Physics,Optics,General,Optics - Short Notes,"# Optics short
+- Mirror/lens: 1/f=1/v±1/u.
+- Snell n1 sin i=n2 sin r.
+- Young β=λD/d.
+- Single slit a sinθ=nλ.
+",,,2,yes,optics-short
+Physics,Dual Nature of Matter and Radiation,General,Dual Nature - Long Notes,"# Dual Nature
+## Photoelectric
+- Einstein: hν = φ + K_max. K_max = hν - φ.
+- Threshold frequency ν0 = φ/h.
+## de Broglie
+- λ = h/p = h/(mv).
+## Important questions
+1. Photoelectric: if ν < ν0, no emission.
+",,,1,yes,dual-nature-of-matter-and-radiation-long
+Physics,Dual Nature of Matter and Radiation,General,Dual Nature - Short Notes,"# Dual nature short
+- hν=φ+Kmax; Kmax=hν-φ.
+- de Broglie λ=h/p.
+",,,2,yes,dual-nature-of-matter-and-radiation-short
+Physics,Atoms and Nuclei,General,Atoms Nuclei - Long Notes,"# Atoms and Nuclei
+## Bohr model
+- r_n = n² a0; E_n = -13.6/n² eV.
+- Spectral series: Lyman (UV), Balmer (visible), Paschen (IR).
+## Nucleus
+- Binding energy, mass defect. BE = Δm c².
+## Radioactivity
+- N = N0 e^{-λt}; t_half = ln2/λ.
+## Important questions
+1. Bohr radius a0 = 0.529 Å.
+",,,1,yes,atoms-and-nuclei-long
+Physics,Atoms and Nuclei,General,Atoms Nuclei - Short Notes,"# Atoms/Nuclei short
+- Bohr: r_n=n²a0; E_n=-13.6/n² eV.
+- BE=Δmc²; decay N=N0 e^{-λt}; t1/2=ln2/λ.
+",,,2,yes,atoms-and-nuclei-short
+Physics,Electronic Devices,General,Electronic Devices - Long Notes,"# Electronic Devices
+## Semiconductors
+- Intrinsic/extrinsic. Doping: n-type (donor), p-type (acceptor).
+## Diode
+- Forward bias: low resistance; reverse: high.
+## Transistor
+- CE amplifier gain β = Ic/Ib.
+## Logic gates
+- AND, OR, NOT, NAND, NOR.
+## Important questions
+1. NAND is universal gate.
+",,,1,yes,electronic-devices-long
+Physics,Electronic Devices,General,Electronic Devices - Short Notes,"# Electronics short
+- Diode forward/reverse.
+- Transistor β=Ic/Ib.
+- NAND, NOR universal.
+",,,2,yes,electronic-devices-short
+Physics,Experimental Skills,General,Experimental Skills - Long Notes,"# Experimental Skills
+## Vernier calipers
+- Least count = 1 MSD - 1 VSD.
+## Screw gauge
+- Pitch, least count = pitch/circular scale divisions.
+## Prism
+- δ_min, n = sin((A+δm)/2)/sin(A/2).
+## Meter bridge
+- R/S = l/(100-l).
+## Important questions
+1. Meter bridge: R/S = l/(100-l).
+",,,1,yes,experimental-skills-long
+Physics,Experimental Skills,General,Experimental Skills - Short Notes,"# Exp skills short
+- Vernier LC=1MSD-1VSD.
+- Screw gauge LC=pitch/CSD.
+- Meter bridge R/S=l/(100-l).
+",,,2,yes,experimental-skills-short

@@ -22,3 +22,15 @@ npm-debug.log*
 Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
+
+.dev.vars
+
+# Local scratch: one-off probes/QA scripts and renders (never shipped)
+/tmp/
+__pycache__/
+*.py[cod]
+
+# CSV pipeline backups — canonical file is data/pyq_questions.csv
+/data/*.bak
+/data/*.bak2
+/data/*.pre-*

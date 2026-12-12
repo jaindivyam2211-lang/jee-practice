@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+@theme {
+  --color-sky-50:#f1f6f1; --color-sky-100:#e0ebe0; --color-sky-200:#c3d8c4; --color-sky-300:#9fc0a2;
+  --color-sky-400:#8fb894; --color-sky-500:#5f8e66; --color-sky-600:#4f7355; --color-sky-700:#405f46;
+  --color-sky-800:#344c39; --color-sky-900:#2b3d2f; --color-sky-950:#16221a;
+  --color-slate-50:#faf6ef; --color-slate-100:#f3ede2; --color-slate-200:#e6ddcd; --color-slate-300:#d3c7b3;
+  --color-slate-400:#a89c88; --color-slate-500:#756b5c; --color-slate-600:#5e5649; --color-slate-700:#473f35;
+  --color-slate-800:#2f2a24; --color-slate-900:#221e19; --color-slate-950:#171411;
+  --animate-fade-up: fade-up .7s cubic-bezier(.2,.7,.2,1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+}
+@keyframes fade-up { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:none } }
+@keyframes float { 0%,100% { transform:translateY(0) rotate(var(--r,0deg)) } 50% { transform:translateY(-10px) rotate(var(--r,0deg)) } }
+@keyframes marquee { to { transform:translateX(-50%) } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
@@ -8,7 +26,33 @@
     scroll-behavior: smooth;
   }
 
+  h1, h2, h3 { font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -0.01em; }
   body {
+    background-image:
+      radial-gradient(rgb(117 107 92 / .13) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.04' fill-rule='evenodd'%3E%3Ccircle cx='16' cy='16' r='1'/%3E%3Ccircle cx='24' cy='24' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 22px 22px, 40px 40px;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+@layer utilities {
+  .paper {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .paper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgb(0 0 0 / .06);
+  }
+  .font-mono-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@layer base {
+  h1 { font-size: clamp(2rem, 5vw + 1rem, 3.5rem); line-height: 1.15; }
+  h2 { font-size: clamp(1.5rem, 3vw + 1rem, 2.5rem); line-height: 1.25; }
+  h3 { font-size: clamp(1.25rem, 2vw + 0.75rem, 1.75rem); line-height: 1.3; }
 }

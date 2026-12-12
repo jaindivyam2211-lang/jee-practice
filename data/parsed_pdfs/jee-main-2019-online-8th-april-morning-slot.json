@@ -1,0 +1,404 @@
+{
+  "paper_slug": "jee-main-2019-online-8th-april-morning-slot",
+  "source_pdf": "C:\\Users\\jaind\\OneDrive\\Desktop\\CLAUDE FREE\\jee-practice-razorpay-stage\\data\\community-papers\\examgoal\\2019\\jee-main-2019-online-8th-april-morning-slot.pdf",
+  "year_shift": "PYQ: Jee Main 2019 Online 8Th April Morning Slot",
+  "questions": [
+    {
+      "q_num": 1,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "An organic compound 'X' showing the following solubility profile is:",
+      "has_diagram": true,
+      "diagram_file": "q1-diagram.png",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "o-Toluidine",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "Benzamide",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "Oleic acid",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "m-Cresol",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 2,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "The following ligand is:",
+      "has_diagram": true,
+      "diagram_file": "q2-diagram.png",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "hexadentate",
+          "has_image": true,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "bidentate",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "tetradentate",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "tridentate",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 3,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "Maltose on treatment with dilute HCl gives:",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "D-Galactose",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "D-Glucose and D-Fructose",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "D-Glucose",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "D-Fructose",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 4,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "Given that \\(E_{O_2/H_2O}^\\Theta = 1.23\\ V\\); \\(E_{S_2O_8^{2-}/SO_4^{2-}}^\\Theta = 2.05\\ V\\); \\(E_{Br_2/Br^-}^\\Theta = 1.09\\ V\\); \\(E_{Au^{3+}/Au}^\\Theta = 1.4\\ V\\). The strongest oxidizing agent is:",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "$O_2$",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "$Au^{3+}$",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "$Br_2$",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "$S_2O_8^{2-}$",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 5,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "An organic compound neither reacts with neutral ferric chloride solution nor with Fehling solution. It, however, reacts with Grignard reagent and gives positive iodoform test. The compound is:",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q5-option-A.png"
+        },
+        {
+          "label": "B",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q5-option-B.png"
+        },
+        {
+          "label": "C",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q5-option-C.png"
+        },
+        {
+          "label": "D",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q5-option-D.png"
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 6,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "For silver, $C_p(J ext{ K}^{-1} ext{ mol}^{-1}) = 23 + 0.01 ext{ T}$. If the temperature (T) of 3 moles of silver is raised from 300 K to 1000 K at 1 atm pressure, the value of $\\Delta H$ will be close to:",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "$62 ext{ kJ}$",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "$16 ext{ kJ}$",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "$13 ext{ kJ}$",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "$21 ext{ kJ}$",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 7,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "The vapour pressures of pure liquids A and B are 400 and 600 mmHg, respectively at 298 K. On mixing the two liquids, the sum of their initial volume is equal to the volume of the final mixture. The mole fraction of liquid B is 0.5 in the mixture, The vapour pressure of the final solution, the mole fractions of components A and B in vapour phase, respectively are :",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "500 mmHg, 0.5, 0.5",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "500 mmHg, 0.4, 0.6",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "450 mmHg, 0.4, 0.6",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "450 mmHg, 0.5, 0.5",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 8,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "If solubility product of Zr_3(PO_4)_4 is denoted by K_{sp} and its molar solubility is denoted by S, then which of the following relation between S and K_{sp} is correct ?",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "S = \\left(\\frac{K_{sp}}{929}\\right)^{1/9}",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "S = \\left(\\frac{K_{sp}}{6912}\\right)^{1/7}",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "S = \\left(\\frac{K_{sp}}{144}\\right)^{1/6}",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "S = \\left(\\frac{K_{sp}}{216}\\right)^{1/7}",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 9,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "The major product of the following reaction is:",
+      "has_diagram": true,
+      "diagram_file": "q9-diagram.png",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q9-option-A.png"
+        },
+        {
+          "label": "B",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q9-option-B.png"
+        },
+        {
+          "label": "C",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q9-option-C.png"
+        },
+        {
+          "label": "D",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q9-option-D.png"
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 10,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "The size of the iso-electronic species \\(\\text{Cl}^{-}\\), \\(\\text{Ar}\\) and \\(\\text{Ca}^{2+}\\) is affected by:",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "electron-electron interaction in the outer orbitals",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "B",
+          "text_latex": "Principal quantum number of valence shell",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "C",
+          "text_latex": "nuclear charge",
+          "has_image": false,
+          "image_file": ""
+        },
+        {
+          "label": "D",
+          "text_latex": "azimuthal quantum number of valence shell",
+          "has_image": false,
+          "image_file": ""
+        }
+      ],
+      "correct_answer": ""
+    },
+    {
+      "q_num": 11,
+      "subject": "Chemistry",
+      "q_type": "MCQ",
+      "out_of_syllabus": false,
+      "question_latex": "The major product of the following reaction is : \\[ \\begin{array}{l} \\text { (i) } \\mathrm{AlCl}_{3}, \\text { heat } \\\\ \\text { (ii) } \\mathrm{H}_{2} \\mathrm{O} \\end{array} \\]",
+      "has_diagram": false,
+      "diagram_file": "",
+      "options": [
+        {
+          "label": "A",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q11-option-A.png"
+        },
+        {
+          "label": "B",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q11-option-B.png"
+        },
+        {
+          "label": "C",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q11-option-C.png"
+        },
+        {
+          "label": "D",
+          "text_latex": "",
+          "has_image": true,
+          "image_file": "q11-option-D.png"
+        }
+      ],
+      "correct_answer": ""
+    }
+  ],
+  "answer_key_source": ""
+}
