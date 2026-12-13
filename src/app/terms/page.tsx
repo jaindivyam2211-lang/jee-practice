@@ -30,7 +30,7 @@ export default function Terms() {
       <h2>Liability</h2>
       <p>The site is provided as it is. To the extent the law allows, we are not responsible for losses from using it, and our responsibility is limited to the amount you paid for the pack concerned.</p>
       <h2>Law</h2>
-      <p>These terms follow the laws of India. Disputes fall under the courts of [YOUR CITY], India.</p>
+      <p>These terms follow the laws of India. Disputes fall under the courts of Delhi, India.</p>
       <h2>Contact</h2>
       <p>{SITE.email}</p>
     </LegalPage>
