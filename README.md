@@ -10,7 +10,8 @@ analysis, and a mistake notebook. **Start here**, then read in this order:
 |---|---|---|
 | `src/` | The site: `app/` routes, `components/`, `lib/` (scoring, attempts, payments) | Yes — application code |
 | `public/question-cards/` | Per-question card PNGs sliced from ExamGOAL PDFs (served by tests/results/mistakes) | ⚠️ Do not delete — live site assets |
-| `public/mock-papers/`, `public/question-images/` | Figure images for the 5 legacy text shifts and older rows | ⚠️ Do not delete — referenced by DB rows |
+| `public/question-images/` | Figure images referenced by the 5 legacy text shifts | ⚠️ Do not delete — referenced by DB rows |
+| `../jee-practice-assets-backup/mock-papers/` (outside the project) | 27,725 figure WebPs from the old CSV pipeline — **zero DB references** (card PNGs embed figures); moved out of `public/` 2026-12-13 to fit the Cloudflare Workers free 20k-file limit | Backup only; site does not use it |
 | `data/question-cards/` | One JSON manifest per paper (answers, subjects, image paths) written by the slicer | ⚠️ Keep in sync with `public/question-cards/` |
 | `data/pyq_questions.csv` | Canonical legacy question bank; cross-check + answer fallback for the slicer | Keep; backups (`*.bak`, `*.pre-*`) are ignored clutter |
 | `data/*.csv` (`notes`, `syllabus`, `flashcards`, `questions`) | Seed content for notes/units | Yes |
