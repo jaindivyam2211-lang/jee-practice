@@ -35,6 +35,13 @@ __pycache__/
 /data/*.bak2
 /data/*.pre-*
 
+# Chapter-tagging intermediates (regenerable via scripts/classify_*.py)
+/data/card-text/
+/data/*predictions*.json
+/data/chapter-tag-backup-*.json
+/data/chapter-tags-ml3.json
+/data/vision-tags-*.jsonl
+
 # Generated paper assets (716 MB — backed up outside git, never commit)
 /public/question-cards/
 /public/mock-papers/
