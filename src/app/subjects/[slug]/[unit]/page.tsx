@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getUnit } from '@/lib/unit';
 import { chapterLinks } from '@/lib/library';
+import { ArrowLeft, ArrowUpRight, BookOpen, ListChecks, PencilRuler } from 'lucide-react';
 
 export default async function UnitPage({
   params,
@@ -12,7 +13,6 @@ export default async function UnitPage({
   const { data: sums } = await supabase.rpc('get_unit_content_summary');
   const row = (sums ?? []).find((x: { unit_id: number }) => x.unit_id === unit.id);
   const noteCount = Number(row?.checked_notes_count ?? 0);
-  const cardCount = Number(row?.checked_flashcards_count ?? 0);
   const questionCount = Number(row?.checked_questions_count ?? 0);
 
   const { data: { user } } = await supabase.auth.getUser();
@@ -24,35 +24,83 @@ export default async function UnitPage({
   const res = chapterLinks(subject.name, unit.section ?? '');
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <Link href={`/subjects/${slug}`} className="text-sm text-sky-600 dark:text-sky-400">
-        Back to {subject.name}
+    <div className="space-y-8">
+      <Link href={`/subjects/${slug}`} className="inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-sky-700 dark:text-slate-400 dark:hover:text-sky-300">
+        <ArrowLeft className="h-3.5 w-3.5" /> {subject.name}
       </Link>
-      <h1 className="text-3xl font-semibold tracking-tight">{unit.name}</h1>
-      {unit.is_free && <p className="text-sm text-green-700 dark:text-green-400">Free unit</p>}
-      <p className="leading-relaxed text-slate-600 dark:text-slate-400">{unit.description}</p>
-      <div className="flex flex-wrap gap-3">
-        {noteCount > 0 && <Link href={`${base}/notes`} className="rounded bg-sky-600 px-4 py-2 text-white">Read notes{lock(study)}</Link>}
-        {cardCount > 0 && <Link href={`${base}/flashcards`} className="rounded border border-slate-300 px-4 py-2 dark:border-slate-700">Flashcards ({cardCount}){lock(study)}</Link>}
-        {questionCount > 0 && <Link href={`/test/${slug}/${unitSlug}`} className="rounded border border-slate-300 px-4 py-2 dark:border-slate-700">Take a test{lock(test)}</Link>}
-      </div>
-      <div className="space-y-2 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-        <h2 className="text-sm font-medium">External notes for this chapter</h2>
-        <div className="flex flex-wrap gap-2">
-          <a href={res.long.url} target="_blank" rel="noopener noreferrer" className="rounded border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">
-            Long Notes — {res.long.label}
-          </a>
-          <a href={res.short.url} target="_blank" rel="noopener noreferrer" className="rounded border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">
-            Short Notes — {res.short.label}
-          </a>
+
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-7">
+          <header className="space-y-2 border-b border-slate-200 pb-6 dark:border-slate-800">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+              {unit.section || 'Chapter'}
+            </p>
+            <h1 className="text-4xl font-semibold tracking-tight">{unit.name}</h1>
+            {unit.is_free && (
+              <p className="inline-block rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-950/60 dark:text-green-300">
+                Free unit
+              </p>
+            )}
+            <p className="max-w-2xl leading-relaxed text-slate-600 dark:text-slate-400">{unit.description}</p>
+          </header>
+
+          <div className="flex flex-wrap gap-3">
+            {noteCount > 0 && (
+              <Link href={`${base}/notes`} className="btn-primary px-5 py-2.5 text-sm">
+                <BookOpen className="h-4 w-4" /> Read notes{lock(study)}
+              </Link>
+            )}
+            {questionCount > 0 && (
+              <Link href={`/test/${slug}/${unitSlug}`}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-medium transition-colors hover:border-sky-500 hover:text-sky-800 dark:border-slate-700 dark:hover:border-sky-600 dark:hover:text-sky-300">
+                <PencilRuler className="h-4 w-4" /> Take a chapter test{lock(test)}
+              </Link>
+            )}
+          </div>
+
+          {topics?.length ? (
+            <section className="space-y-3">
+              <h2 className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                <ListChecks className="h-4 w-4" /> Topics in this chapter
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {topics.map((t) => (
+                  <li key={t.id} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm dark:border-slate-800 dark:bg-slate-900">
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">Handwritten / class notes collected via JEE Archive; open in Google Drive.</p>
+
+        <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+          <div className="spot rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="text-sm font-semibold">External chapter notes</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              Handwritten class notes and formula sheets collected via JEE Archive. Opens in Google Drive.
+            </p>
+            <div className="mt-4 space-y-2">
+              <a href={res.long.url} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-sm transition-colors hover:border-sky-400 hover:bg-sky-50 dark:border-slate-800 dark:hover:border-sky-700 dark:hover:bg-sky-950/40">
+                <span className="min-w-0">
+                  <span className="block font-medium">Long Notes</span>
+                  <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{res.long.label}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />
+              </a>
+              <a href={res.short.url} target="_blank" rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-sm transition-colors hover:border-sky-400 hover:bg-sky-50 dark:border-slate-800 dark:hover:border-sky-700 dark:hover:bg-sky-950/40">
+                <span className="min-w-0">
+                  <span className="block font-medium">Short Notes</span>
+                  <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{res.short.label}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
-      {topics?.length ? (
-        <ul className="list-disc space-y-1 pl-5">
-          {topics.map((t) => <li key={t.id}>{t.name}</li>)}
-        </ul>
-      ) : null}
     </div>
   );
 }

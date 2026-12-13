@@ -8,7 +8,7 @@ export default function Locked({ what, need, signedIn, back }: {
       <Link href={back} className="text-sm text-sky-600 dark:text-sky-400">Back</Link>
       <h1 className="text-3xl font-semibold tracking-tight">{what} are locked</h1>
       <p className="text-slate-600 dark:text-slate-400">
-        {need === 'full' ? 'Notes and flashcards for this unit are part of the Full pack.'
+        {need === 'full' ? 'Notes for this unit are part of the Full pack.'
           : 'Tests for this unit are part of the PYQ pack and the Full pack.'}
       </p>
       <div className="flex gap-3">

@@ -71,7 +71,7 @@ export default async function MistakesPage({
     `rounded px-3 py-1.5 text-sm ${active ? 'bg-sky-600 text-white' : 'border border-slate-300 dark:border-slate-700'}`;
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       <h1 className="text-3xl font-semibold tracking-tight">Mistake notebook</h1>
       <div className="flex gap-2">
         <Link href="/mistakes" className={tab(!solved)}>To fix</Link>

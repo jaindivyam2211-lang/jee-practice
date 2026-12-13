@@ -8,7 +8,7 @@ export default function Terms() {
     <LegalPage title="Terms and Conditions">
       <p>{SITE.name} is run by {SITE.owner} ({SITE.address}). By creating an account or using the site, you agree to these terms.</p>
       <h2>What we provide</h2>
-      <p>Online study material for JEE Main: notes, flashcards, practice tests, results and analysis. It is for your personal revision only.</p>
+      <p>Online study material for JEE Main: notes, practice tests, results and analysis. It is for your personal revision only.</p>
       <h2>Your account</h2>
       <ul>
         <li>Give correct details and keep your login private.</li>

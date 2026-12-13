@@ -40,7 +40,7 @@ export default async function AnalysisPage() {
 
   if (!attempts?.length) {
     return (
-      <div className="max-w-2xl space-y-3">
+      <div className="space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight">Analysis</h1>
         <p className="text-slate-500">Take a test and your progress will show up here.</p>
         <Link href="/subjects/physics" className="text-sky-600 dark:text-sky-400">Browse Physics</Link>
@@ -92,7 +92,7 @@ export default async function AnalysisPage() {
     .sort((x, y) => x[1].right / x[1].seen - y[1].right / y[1].seen).slice(0, 8);
 
   return (
-    <div className="max-w-2xl space-y-10">
+    <div className="space-y-10">
       <h1 className="text-3xl font-semibold tracking-tight">Analysis</h1>
 
       <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">

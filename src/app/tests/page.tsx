@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { MIN_FULL_TEST_QUESTIONS } from '@/lib/scoring';
+import { Clock, PlayCircle } from 'lucide-react';
 import PreflightStart from './PreflightStart';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +18,14 @@ function sortKey(label: string): [number, number, number, number] {
   const day = Number(label.match(/(\d+)(?:th|st|nd|rd)/i)?.[1] ?? 0);
   const shift = /evening/i.test(label) ? 1 : 0;
   return [year, monthIdx < 0 ? 99 : monthIdx, day, shift];
+}
+
+function timeLeft(iso: string) {
+  const ms = new Date(iso).getTime() - Date.now();
+  if (ms <= 0) return '';
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  return h > 0 ? `${h}h ${m}m left` : `${m}m left`;
 }
 
 export default async function TestsPage() {
@@ -44,6 +53,7 @@ export default async function TestsPage() {
       if (!data || data.length < PAGE) break;
     }
   }
+
   const sets = [...counts]
     .filter(([, n]) => n >= MIN_FULL_TEST_QUESTIONS)
     .sort((a, b) => {
@@ -61,15 +71,58 @@ export default async function TestsPage() {
   }
   const years = [...byYear.keys()].sort((a, b) => Number(b) - Number(a) || a.localeCompare(b));
 
+  const { data: openAttempts } = user
+    ? await supabase.from('test_attempts')
+        .select('id, test_title, test_kind, expires_at')
+        .eq('status', 'in_progress')
+        .gt('expires_at', new Date().toISOString())
+        .order('started_at', { ascending: false })
+    : { data: null };
+
+  const openByKey = new Map<string, { id: string; expires_at: string }>();
+  for (const a of openAttempts ?? []) {
+    openByKey.set(`${a.test_kind}|${a.test_title}`, { id: a.id, expires_at: a.expires_at });
+  }
+
   return (
-    <div className="max-w-2xl space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Tests</h1>
-        <p className="text-slate-600 dark:text-slate-400">
-          Full papers follow the JEE Main pattern: 75 or 90 questions in 3 hours, as the original paper was. Chapter tests are inside each unit.
-          Questions no longer in the JEE 2027 syllabus are flagged during the test.
-        </p>
-      </div>
+    <div className="space-y-9">
+      <header className="flex flex-wrap items-end justify-between gap-5 border-b border-slate-200 pb-6 dark:border-slate-800">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Practice</p>
+          <h1 className="mt-1 text-4xl font-semibold tracking-tight">Full papers</h1>
+          <p className="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
+            Every JEE Main paper from 2019–2026, exactly as printed: 75 or 90 questions in 3 hours.
+            Questions outside the JEE 2027 syllabus are flagged during the test.
+          </p>
+        </div>
+        <Link href="/subjects/physics" className="text-sm font-medium text-sky-700 hover:underline dark:text-sky-300">
+          Chapter tests →
+        </Link>
+      </header>
+
+      {openAttempts && openAttempts.length > 0 && (
+        <section className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-4 dark:border-emerald-900 dark:bg-emerald-950/30">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-emerald-900 dark:text-emerald-200">
+            <Clock className="h-4 w-4" /> Tests in progress
+          </h2>
+          <ul className="mt-2 divide-y divide-emerald-200/70 dark:divide-emerald-900/60">
+            {openAttempts.map((a) => (
+              <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-2 text-sm">
+                <span className="min-w-0">
+                  <span className="block truncate font-medium">{a.test_title}</span>
+                  <span className="text-xs text-emerald-800/80 dark:text-emerald-300/80">
+                    {a.test_kind === 'chapter' ? 'Chapter test' : 'Full paper'} · {timeLeft(a.expires_at)}
+                  </span>
+                </span>
+                <Link href={`/test/attempt/${a.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-1.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-emerald-600">
+                  <PlayCircle className="h-4 w-4" /> Resume
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {!sets.length && <p className="text-slate-500">Full mock and PYQ papers are coming soon.</p>}
 
@@ -77,43 +130,48 @@ export default async function TestsPage() {
         <nav aria-label="Jump to year" className="flex flex-wrap gap-2">
           {years.map((y) => (
             <a key={y} href={`#year-${y}`}
-              className="rounded-full border border-slate-300 px-3 py-1 text-sm font-medium transition-colors hover:border-sky-600 hover:text-sky-600 dark:border-slate-700">
-              {y} <span className="text-slate-400">({byYear.get(y)!.length})</span>
+              className="rounded-full border border-slate-300 px-3 py-1 text-sm font-medium transition-colors hover:border-sky-600 hover:bg-sky-50 hover:text-sky-700 dark:border-slate-700 dark:hover:border-sky-500 dark:hover:bg-sky-950/50 dark:hover:text-sky-300">
+              {y} <span className="text-slate-400">{byYear.get(y)!.length}</span>
             </a>
           ))}
         </nav>
       )}
 
-      {years.map((year) => (
-        <section key={year} id={`year-${year}`} aria-labelledby={`year-${year}-heading`} className="space-y-3 scroll-mt-24">
-          <h2 id={`year-${year}-heading`} className="flex items-baseline gap-3 text-2xl font-semibold">
-            {year}
-            <span className="text-sm font-normal text-slate-500">{byYear.get(year)!.length} papers</span>
-          </h2>
-          <ul className="divide-y divide-slate-200 dark:divide-slate-800">
-            {byYear.get(year)!.map(([label]) => {
-              const kind = /^mock:/i.test(label) ? 'mock' : 'pyq';
-              return (
-                <li key={label} className="flex items-center justify-between gap-4 py-3">
-                  <span>
-                    {label.replace(SET_RULE, '').trim()}
-                    <span className="ml-2 text-xs uppercase tracking-wide text-slate-500">{kind === 'mock' ? 'Mock' : 'PYQ'}</span>
-                  </span>
-                  {user ? (
-                    <PreflightStart kind={kind} label={label} />
-                  ) : (
-                    <Link href="/login" className="text-sm text-sky-600 dark:text-sky-400">
-                      Log in
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
-
-      <Link href="/subjects/physics" className="inline-block text-sky-600 dark:text-sky-400">Chapter tests: pick a subject</Link>
+      <div className="space-y-10">
+        {years.map((year) => (
+          <section key={year} id={`year-${year}`} aria-labelledby={`year-${year}-heading`} className="scroll-mt-24">
+            <h2 id={`year-${year}-heading`} className="mb-3 flex items-baseline gap-3 border-b border-slate-200 pb-2 text-xl font-semibold dark:border-slate-800">
+              {year}
+              <span className="font-mono-nums text-sm font-normal text-slate-500">{byYear.get(year)!.length} papers</span>
+            </h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {byYear.get(year)!.map(([label]) => {
+                const kind = /^mock:/i.test(label) ? 'mock' : 'pyq';
+                const clean = label.replace(SET_RULE, '').trim();
+                const open = openByKey.get(`${kind}|${clean}`);
+                return (
+                  <li key={label}
+                    className="spot flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900">
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-medium">{clean}</span>
+                      <span className="text-[11px] uppercase tracking-wide text-slate-500">
+                        {kind === 'mock' ? 'Mock' : 'PYQ'} · {counts.get(label)} Q
+                      </span>
+                    </span>
+                    {user ? (
+                      <PreflightStart kind={kind} label={label} resumeId={open?.id} />
+                    ) : (
+                      <Link href="/login" className="shrink-0 text-sm text-sky-700 hover:underline dark:text-sky-300">
+                        Log in
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

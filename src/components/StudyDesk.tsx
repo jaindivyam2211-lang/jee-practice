@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 const MODES = { focus: 25 * 60, break: 5 * 60 } as const;
-const TASKS = ['Read one unit of notes', 'Flip 10 flashcards', 'Take one timed test'];
+const TASKS = ['Read one unit of notes', 'Review 5 mistakes', 'Take one timed test'];
 
 export default function StudyDesk() {
   const [mode, setMode] = useState<keyof typeof MODES>('focus');

@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, Loader2, X } from 'lucide-react';
+import Link from 'next/link';
+import { Check, Loader2, PlayCircle, X } from 'lucide-react';
 import { startTest, preflightTest, type PreflightResult } from '@/app/test/actions';
 
 const PREFLIGHT_SECONDS = 15;
 
-export default function PreflightStart({ kind, label }: { kind: string; label: string }) {
+export default function PreflightStart({ kind, label, resumeId }: { kind: string; label: string; resumeId?: string }) {
   const [open, setOpen] = useState(false);
   const [result, setResult] = useState<PreflightResult | null>(null);
   const [left, setLeft] = useState(PREFLIGHT_SECONDS);
@@ -39,6 +40,15 @@ export default function PreflightStart({ kind, label }: { kind: string; label: s
     { label: 'Diagrams linked', detail: `${result.withDiagram} questions have figures`, warn: false },
     { label: 'Out-of-syllabus flags', detail: result.oos > 0 ? `${result.oos} flagged for JEE 2027` : 'none in this paper', warn: false },
   ] : [];
+
+  if (resumeId) {
+    return (
+      <Link href={`/test/attempt/${resumeId}`}
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-1.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-emerald-600">
+        <PlayCircle className="h-4 w-4" /> Resume
+      </Link>
+    );
+  }
 
   return (
     <>

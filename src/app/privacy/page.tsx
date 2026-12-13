@@ -10,7 +10,7 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <ul>
         <li>Login details: your email address and, if you use Google login, the name and email Google shares.</li>
-        <li>Your study activity: test attempts, answers, scores, time per question, mistakes and flashcards you mark.</li>
+        <li>Your study activity: test attempts, answers, scores, time per question and mistakes you mark.</li>
         <li>Payment status: whether you have paid and for which pack. Card, UPI and bank details go to Razorpay, not to us.</li>
         <li>Basic technical data your browser sends, such as IP address, which hosting providers keep in logs.</li>
       </ul>

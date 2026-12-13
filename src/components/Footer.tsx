@@ -8,7 +8,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="mx-auto max-w-5xl border-t border-slate-200 px-4 py-6 text-sm text-slate-500 dark:border-slate-800 sm:px-6">
+    <footer className="mx-auto max-w-6xl border-t border-slate-200 px-4 py-8 text-sm text-slate-500 sm:px-6 lg:px-8 dark:border-slate-800">
       <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
         {links.map(([href, label]) => (
           <Link key={href} href={href} className="hover:text-sky-600 dark:hover:text-sky-400">{label}</Link>

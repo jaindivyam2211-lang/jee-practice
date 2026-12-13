@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getUnit } from '@/lib/unit';
 import { startTest } from '../../actions';
 import { MARKS_CORRECT, QUESTIONS_PER_TEST, SECONDS_PER_QUESTION } from '@/lib/scoring';
+import { ArrowLeft, PlayCircle, Timer } from 'lucide-react';
 
 export default async function StartTestPage({
   params,
@@ -15,24 +16,57 @@ export default async function StartTestPage({
   const n = Math.min(Number(available), QUESTIONS_PER_TEST);
   const back = `/subjects/${slug}/${unitSlug}`;
 
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: open } = user
+    ? await supabase.from('test_attempts').select('id')
+        .eq('unit_id', unit.id).eq('test_kind', 'chapter').eq('status', 'in_progress')
+        .gt('expires_at', new Date().toISOString()).limit(1).maybeSingle()
+    : { data: null };
+
   return (
-    <div className="max-w-xl space-y-5">
-      <Link href={back} className="text-sm text-sky-600 dark:text-sky-400">Back to {unit.name}</Link>
-      <h1 className="text-3xl font-semibold tracking-tight">{unit.name}: test</h1>
+    <div className="mx-auto max-w-2xl space-y-6">
+      <Link href={back} className="inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-sky-700 dark:text-slate-400 dark:hover:text-sky-300">
+        <ArrowLeft className="h-3.5 w-3.5" /> {unit.name}
+      </Link>
+      <header className="border-b border-slate-200 pb-5 dark:border-slate-800">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Chapter test</p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight">{unit.name}</h1>
+      </header>
+
       {n === 0 ? (
-        <p className="text-slate-500">Questions for this unit are coming soon.</p>
+        <p className="text-slate-500">Questions for this unit are being added.</p>
       ) : (
         <>
-          <ul className="list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-400">
-            <li>{n} random questions, {Math.round((n * SECONDS_PER_QUESTION) / 60)} minutes</li>
-            <li>+{MARKS_CORRECT} for a correct answer, −1 for a wrong multiple-choice answer</li>
-            <li>Your answers are saved as you go. If you refresh, the timer keeps running.</li>
+          <dl className="grid grid-cols-2 gap-3 text-sm">
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <dt className="text-slate-500 dark:text-slate-400">Questions</dt>
+              <dd className="font-mono-nums mt-1 text-2xl font-semibold">{n}</dd>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+              <dt className="text-slate-500 dark:text-slate-400">Time</dt>
+              <dd className="font-mono-nums mt-1 text-2xl font-semibold">{Math.round((n * SECONDS_PER_QUESTION) / 60)} min</dd>
+            </div>
+          </dl>
+          <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-400">
+            <li>Random questions from this chapter&apos;s PYQs.</li>
+            <li>+{MARKS_CORRECT} for a correct answer, −1 for a wrong multiple-choice answer.</li>
+            <li>Answers save as you go — you can leave and resume from Tests.</li>
           </ul>
-          <form action={startTest}>
-            <input type="hidden" name="unitId" value={unit.id} />
-            <input type="hidden" name="back" value={back} />
-            <button className="rounded bg-sky-600 px-5 py-2 text-white">Start test</button>
-          </form>
+
+          {open ? (
+            <Link href={`/test/attempt/${open.id}`}
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md">
+              <PlayCircle className="h-4 w-4" /> Resume your test
+            </Link>
+          ) : (
+            <form action={startTest}>
+              <input type="hidden" name="unitId" value={unit.id} />
+              <input type="hidden" name="back" value={back} />
+              <button className="btn-primary px-5 py-2.5 text-sm">
+                <Timer className="h-4 w-4" /> Start test
+              </button>
+            </form>
+          )}
         </>
       )}
     </div>
