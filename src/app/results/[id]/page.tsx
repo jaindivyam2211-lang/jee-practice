@@ -4,6 +4,8 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { finalizeAttempt } from '@/lib/attempts';
 import Markdown from '@/components/Markdown';
+import ExplainWithAI from '@/components/ExplainWithAI';
+import { aiAvailable } from '@/lib/ai';
 import { ArrowLeft, BookMarked, Check, Minus, X } from 'lucide-react';
 
 type QRow = {
@@ -49,6 +51,12 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
   const topicIds = [...new Set(ordered.map((q) => q.topic_id))];
   const { data: topics } = await supabase.from('topics').select('id, name').in('id', topicIds);
   const topicName = new Map((topics ?? []).map((t) => [t.id, t.name]));
+
+  // Explanations already generated once render instantly, without a click.
+  const { data: aiRows } = await admin.from('ai_explanations')
+    .select('question_id, explanation').in('question_id', ordered.map((q) => q.id));
+  const aiExplanation = new Map((aiRows ?? []).map((r) => [r.question_id as number, r.explanation as string]));
+  const explainEnabled = await aiAvailable();
 
   const stats = new Map<number, { total: number; right: number }>();
   for (const q of ordered) {
@@ -180,9 +188,12 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
                       <Markdown>{String(q.solution)}</Markdown>
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      This paper ships with an answer key only — no worked solution was published with it, so none is shown rather than guessing.
-                    </p>
+                    <div className="max-w-3xl space-y-2">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        This paper ships with an answer key only — no official worked solution was published with it, so none is invented here.
+                      </p>
+                      <ExplainWithAI questionId={q.id} cached={aiExplanation.get(q.id)} enabled={explainEnabled} />
+                    </div>
                   )}
                   <p className="text-xs text-slate-500 dark:text-slate-400">Topic: {topicName.get(q.topic_id) ?? '—'}</p>
                 </div>
