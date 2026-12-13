@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { BarChart2, BookMarked, BookOpen, LogIn, LogOut, Menu, Moon, Sun, X } from 'lucide-react';
+import { BarChart2, BookMarked, BookOpen, Library, LogIn, LogOut, Menu, Moon, Sun, X } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/client';
 import { useTheme } from './ThemeProvider';
@@ -61,6 +61,13 @@ export function Navbar() {
         <nav className="hidden items-center gap-6 text-sm text-slate-600 dark:text-slate-300 sm:flex">
           <Link href="/" className="transition-colors hover:text-sky-600 dark:hover:text-sky-400">
             Subjects
+          </Link>
+          <Link
+            href="/books"
+            className="flex items-center gap-1.5 transition-colors hover:text-sky-600 dark:hover:text-sky-400"
+          >
+            <Library className="h-4 w-4" />
+            <span>Books</span>
           </Link>
           <Link
             href="/mistakes"
@@ -130,6 +137,9 @@ export function Navbar() {
           <div className="flex flex-col gap-3 text-sm text-slate-700 dark:text-slate-200">
             <Link href="/" onClick={() => setMenuOpen(false)}>
               Subjects
+            </Link>
+            <Link href="/books" onClick={() => setMenuOpen(false)}>
+              Books
             </Link>
             <Link href="/mistakes" onClick={() => setMenuOpen(false)}>
               Mistake Notebook

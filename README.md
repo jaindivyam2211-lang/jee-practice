@@ -16,6 +16,8 @@ analysis, and a mistake notebook. **Start here**, then read in this order:
 | `data/*.csv` (`notes`, `syllabus`, `flashcards`, `questions`) | Seed content for notes/units | Yes |
 | `data/parsed_pdfs/`, `data/examgoal-ollama/` | Old Ollama-pipeline pilot outputs (legacy scripts only, not used by the site) | Leave alone |
 | `scripts/slice_examgoal_fast.py` | **Canonical importer**: ExamGOAL PDF → card PNGs + manifests → Supabase `questions` | Yes — the one import path |
+| `scripts/fetch_jeearchive.py` | Regenerates `src/lib/library-data.ts` (Famous Books page links) by crawling jeearchive.in | Run when the source site changes |
+| `src/app/books/`, `src/lib/library.ts` | Famous Books section + per-chapter Long/Short notes link choices for Subjects | Yes |
 | `scripts/` (others) | Legacy/alternate importers (`import-csv.ts`, `seed-temp-jee.ts`, Ollama pipeline) | Leave alone; not used by the live site |
 | `supabase/*.sql` | One-off DB migrations, applied manually in the Supabase SQL editor | Keep; each file is run once |
 | `src/app/mistakes/`, `src/lib/attempts.ts` | Mistake notebook: wrong answers are written on submit, grouped by subject | Yes — core feature |

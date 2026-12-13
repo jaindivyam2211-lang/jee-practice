@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getUnit } from '@/lib/unit';
+import { chapterLinks } from '@/lib/library';
 
 export default async function UnitPage({
   params,
@@ -20,6 +21,7 @@ export default async function UnitPage({
   const test = study;
   const base = `/subjects/${slug}/${unitSlug}`;
   const lock = (ok: boolean) => (ok ? '' : ' (locked)');
+  const res = chapterLinks(subject.name, unit.section ?? '');
 
   return (
     <div className="max-w-2xl space-y-6">
@@ -33,6 +35,18 @@ export default async function UnitPage({
         {noteCount > 0 && <Link href={`${base}/notes`} className="rounded bg-sky-600 px-4 py-2 text-white">Read notes{lock(study)}</Link>}
         {cardCount > 0 && <Link href={`${base}/flashcards`} className="rounded border border-slate-300 px-4 py-2 dark:border-slate-700">Flashcards ({cardCount}){lock(study)}</Link>}
         {questionCount > 0 && <Link href={`/test/${slug}/${unitSlug}`} className="rounded border border-slate-300 px-4 py-2 dark:border-slate-700">Take a test{lock(test)}</Link>}
+      </div>
+      <div className="space-y-2 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+        <h2 className="text-sm font-medium">External notes for this chapter</h2>
+        <div className="flex flex-wrap gap-2">
+          <a href={res.long.url} target="_blank" rel="noopener noreferrer" className="rounded border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">
+            Long Notes — {res.long.label}
+          </a>
+          <a href={res.short.url} target="_blank" rel="noopener noreferrer" className="rounded border border-slate-300 px-3 py-2 text-sm dark:border-slate-700">
+            Short Notes — {res.short.label}
+          </a>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Handwritten / class notes collected via JEE Archive; open in Google Drive.</p>
       </div>
       {topics?.length ? (
         <ul className="list-disc space-y-1 pl-5">
