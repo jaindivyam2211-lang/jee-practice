@@ -50,6 +50,23 @@ export async function verifyPayment(input: { orderId: string; paymentId: string;
   if (!user || !secret) return { ok: false as const };
   const valid = await signatureMatches(secret, `${input.orderId}|${input.paymentId}`, input.signature);
   if (!valid) return { ok: false as const };
+
+  // Idempotency: if already paid, return ok without reprocessing.
+  const admin = createAdminClient();
+  const { data: existing } = await admin
+    .from('purchases')
+    .select('status, user_id, amount_paise')
+    .eq('razorpay_order_id', input.orderId)
+    .maybeSingle();
+  if (!existing) return { ok: false as const, message: 'Unknown order.' };
+  if (existing.status === 'paid') {
+    // Already paid — ensure it belongs to this user.
+    if (existing.user_id !== user.id) return { ok: false as const, message: 'Order belongs to another user.' };
+    return { ok: true as const };
+  }
+  // Verify user_id matches the order owner.
+  if (existing.user_id !== user.id) return { ok: false as const, message: 'Order belongs to another user.' };
+
   await markPaid(input.orderId, input.paymentId, user.id);
   return { ok: true as const };
 }

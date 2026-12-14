@@ -33,16 +33,25 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
     `${base}, card_image_url`,
     base,
   ];
-  let qs: QRow[] | null = null;
-  for (const cols of projections) {
-    const res = await admin.from('questions').select(cols).in('id', order);
-    if (!res.error) {
-      qs = res.data as unknown as QRow[];
-      break;
-    }
-  }
-  const { data: saved } = await supabase.from('attempt_answers')
-    .select('question_id, selected_answer, marked_for_review, time_spent_sec').eq('attempt_id', id);
+  let qs: QRow[] = [];
+  let saved: { question_id: number; selected_answer: string; marked_for_review: boolean; time_spent_sec: number }[] = [];
+  // Questions and answers are independent once the attempt row is known: fetch in parallel.
+  await Promise.all([
+    (async () => {
+      for (const cols of projections) {
+        const res = await admin.from('questions').select(cols).in('id', order);
+        if (!res.error) {
+          qs = (res.data as unknown as QRow[]) ?? [];
+          break;
+        }
+      }
+    })(),
+    (async () => {
+      const { data } = await supabase.from('attempt_answers')
+        .select('question_id, selected_answer, marked_for_review, time_spent_sec').eq('attempt_id', id);
+      saved = data ?? [];
+    })(),
+  ]);
 
   // Subject per question (topics -> units -> subjects) for NTA-style section tabs/palette.
   const topicIds = [...new Set((qs ?? []).map((q) => q.topic_id as number))];

@@ -1,64 +1,76 @@
-import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
-import MistakeCard from './MistakeCard';
+'use client';
 
-type TopicInfo = {
-  name: string;
-  units: { name: string; subject_id: number; subjects: { name: string } | null } | null;
-};
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
+import MistakeCard from './MistakeCard';
+import { fetchMistakes } from './actions';
+import dynamic from 'next/dynamic';
+
+const Markdown = dynamic(() => import('@/components/Markdown'), {
+  ssr: false,
+  loading: () => null,
+});
 
 const SUBJECT_ORDER = ['Physics', 'Chemistry', 'Mathematics'];
 
-export default async function MistakesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ show?: string }>;
-}) {
-  const { show } = await searchParams;
-  const solved = show === 'solved';
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/login');
+type NotebookRow = {
+  question_id: number;
+  last_wrong_answer: string;
+  retry_count: number;
+  resolved: boolean;
+  updated_at: string;
+};
 
-  const { data: rows, error } = await supabase.from('mistake_notebook')
-    .select('question_id, last_wrong_answer, retry_count, resolved, updated_at')
-    .eq('resolved', solved).order('updated_at', { ascending: false });
-  if (error) throw new Error(error.message);
+export default function MistakesPage({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
+  const [solved, setSolved] = useState(false);
+  const [subjectFilter, setSubjectFilter] = useState<'All' | 'Physics' | 'Chemistry' | 'Mathematics'>('All');
+  const [rows, setRows] = useState<NotebookRow[]>([]);
+  const [qs, setQs] = useState<Map<number, any>>(new Map());
+  const [topicById, setTopicById] = useState<Map<number, any>>(new Map());
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  const ids = (rows ?? []).map((r) => r.question_id);
-  const admin = createAdminClient();
-  // Never select answer or solution here: this data goes to the browser.
-  type QRow = {
-    id: number; q_type: string; question_text: string; option_a: string; option_b: string;
-    option_c: string; option_d: string; diagram_url: string; topic_id: number; card_image_url?: string;
-    is_out_of_syllabus?: boolean;
-  };
-  let qs: QRow[] = [];
-  let qErr: { message: string } | null = null;
-  if (ids.length) {
-    const base = 'id, q_type, question_text, option_a, option_b, option_c, option_d, diagram_url, topic_id';
-    for (const cols of [`${base}, card_image_url, is_out_of_syllabus`, `${base}, card_image_url`, `${base}, is_out_of_syllabus`, base]) {
-      const res = await admin.from('questions').select(cols).in('id', ids);
-      if (!res.error) { qs = res.data as unknown as QRow[]; qErr = null; break; }
-      qErr = res.error;
-    }
-  }
-  if (qErr) throw new Error(qErr.message);
-  const { data: topics } = await supabase.from('topics').select('id, name, units(name, subject_id, subjects(name))');
-  const topicById = new Map((topics ?? []).map((t) => [t.id, t as unknown as TopicInfo]));
-  const qById = new Map((qs ?? []).map((q) => [q.id, q]));
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        setLoading(true);
+        const result = await fetchMistakes(solved);
+        if (cancelled) return;
+        if (!result.ok) { setError(result.message); setLoading(false); return; }
 
-  // Group mistakes by the question's real subject: Physics, Chemistry, Maths,
-  // then anything else (out-of-syllabus / unclassified) at the end.
-  type NotebookRow = { question_id: number; last_wrong_answer: string; retry_count: number; resolved: boolean; updated_at: string };
+        const { rows: dbRows, qs: dbQs, topics: dbTopics } = result;
+
+        const qMap = new Map<number, any>((dbQs ?? []).map((q: any) => [q.id, q]));
+        const tMap = new Map<number, any>((dbTopics ?? []).map((t: any) => [t.id, t]));
+
+        setRows(dbRows ?? []);
+        setQs(qMap);
+        setTopicById(tMap);
+        setError('');
+      } catch (e: any) {
+        setError(e.message || 'Failed to load mistakes.');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [solved]);
+
+  const filterRows = rows.filter((r) => {
+    const q = qs.get(r.question_id);
+    if (!q) return false;
+    const subject = topicById.get(q.topic_id)?.units?.subjects?.name ?? 'Other';
+    if (subjectFilter === 'All') return true;
+    return subject === subjectFilter;
+  });
+
   const sections = new Map<string, NotebookRow[]>();
-  for (const r of rows ?? []) {
-    const q = qById.get(r.question_id);
+  for (const r of filterRows) {
+    const q = qs.get(r.question_id);
     if (!q) continue;
-    const subject = topicById.get(q.topic_id)?.units?.subjects?.name
-      ?? (q.is_out_of_syllabus ? 'Out of syllabus' : 'Other');
+    const subject = topicById.get(q.topic_id)?.units?.subjects?.name ?? 'Other';
     sections.set(subject, [...(sections.get(subject) ?? []), r]);
   }
   const orderedSections = [...sections.entries()].sort(([a], [b]) => {
@@ -70,14 +82,77 @@ export default async function MistakesPage({
   const tab = (active: boolean) =>
     `rounded px-3 py-1.5 text-sm ${active ? 'bg-sky-600 text-white' : 'border border-slate-300 dark:border-slate-700'}`;
 
+  const subjectBtn = (label: string, active: boolean) =>
+    `rounded-full px-4 py-1.5 text-sm font-medium transition-all ${active
+      ? 'bg-sky-600 text-white shadow-sm'
+      : 'border border-slate-300 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'}`;
+
+  if (loading) {
+    return (
+      <div className="max-w-4xl space-y-6 py-10">
+        <h1 className="text-3xl font-semibold tracking-tight">Mistake notebook</h1>
+        <p className="text-slate-500">Loading your mistakes…</p>
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div className="max-w-4xl space-y-6 py-10">
+        <h1 className="text-3xl font-semibold tracking-tight">Mistake notebook</h1>
+        <p role="alert" className="text-sm text-red-600">{error}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-4xl space-y-6">
-      <h1 className="text-3xl font-semibold tracking-tight">Mistake notebook</h1>
-      <div className="flex gap-2">
-        <Link href="/mistakes" className={tab(!solved)}>To fix</Link>
-        <Link href="/mistakes?show=solved" className={tab(solved)}>Solved</Link>
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-semibold tracking-tight">Mistake notebook</h1>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setSolved(false)}
+            className={tab(!solved)}
+          >
+            To fix
+          </button>
+          <button
+            onClick={() => setSolved(true)}
+            className={tab(solved)}
+          >
+            Solved
+          </button>
+        </div>
       </div>
-      {!rows?.length && (
+
+      {/* Subject filter — instant client-side filtering */}
+      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+        <button
+          onClick={() => setSubjectFilter('All')}
+          className={subjectBtn('All', subjectFilter === 'All')}
+        >
+          All
+        </button>
+        <button
+          onClick={() => setSubjectFilter('Physics')}
+          className={subjectBtn('Physics', subjectFilter === 'Physics')}
+        >
+          Physics
+        </button>
+        <button
+          onClick={() => setSubjectFilter('Chemistry')}
+          className={subjectBtn('Chemistry', subjectFilter === 'Chemistry')}
+        >
+          Chemistry
+        </button>
+        <button
+          onClick={() => setSubjectFilter('Mathematics')}
+          className={subjectBtn('Mathematics', subjectFilter === 'Mathematics')}
+        >
+          Mathematics
+        </button>
+      </div>
+
+      {!rows.length && (
         <p className="text-slate-500">
           {solved ? 'Nothing solved yet.' : 'No mistakes yet. Wrong answers from your tests appear here.'}
         </p>
@@ -89,7 +164,7 @@ export default async function MistakesPage({
             <span className="text-sm font-normal text-slate-500">{items.length} {solved ? 'solved' : 'to fix'}</span>
           </h2>
           {items.map((r) => {
-            const q = qById.get(r.question_id);
+            const q = qs.get(r.question_id);
             if (!q) return null;
             const t = topicById.get(q.topic_id);
             return (
@@ -107,6 +182,11 @@ export default async function MistakesPage({
           })}
         </section>
       ))}
+      {orderedSections.length === 0 && (
+        <p className="text-slate-500">
+          No {subjectFilter === 'All' ? '' : subjectFilter + ' '}mistakes to show.
+        </p>
+      )}
     </div>
   );
 }

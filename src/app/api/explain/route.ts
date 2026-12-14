@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { cloudflareEnv, type CloudflareEnv } from '@/lib/ai';
+import { corsPreflight, jsonError, withSecurityHeaders } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,14 +21,20 @@ type QuestionRow = {
   diagram_url: string | null;
 };
 
-function jsonError(message: string, status: number) {
-  return Response.json({ error: message }, { status });
+function plain(text: string) {
+  return withSecurityHeaders(
+    new Response(text, {
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'cache-control': 'no-store',
+      },
+    }),
+  );
 }
 
-function plain(text: string) {
-  return new Response(text, {
-    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
-  });
+/** Handle CORS preflight for the explain endpoint. */
+export async function OPTIONS() {
+  return corsPreflight();
 }
 
 function buildPrompt(q: QuestionRow) {
@@ -249,13 +256,15 @@ export async function POST(request: Request) {
       return jsonError(`AI service error (${upstream.status}). ${detail.slice(0, 200)}`, 502);
     }
 
-    return new Response(sseToText(upstream.body, geminiText, cache), {
-      headers: {
-        'content-type': 'text/plain; charset=utf-8',
-        'cache-control': 'no-store',
-        'x-accel-buffering': 'no',
-      },
-    });
+    return withSecurityHeaders(
+      new Response(sseToText(upstream.body, geminiText, cache), {
+        headers: {
+          'content-type': 'text/plain; charset=utf-8',
+          'cache-control': 'no-store',
+          'x-accel-buffering': 'no',
+        },
+      }),
+    );
   }
 
   // Workers AI (free allocation, no extra API key, runs on the same edge).
@@ -282,11 +291,13 @@ export async function POST(request: Request) {
     return plain(text);
   }
 
-  return new Response(sseToText(stream, workersAiText, cache), {
-    headers: {
-      'content-type': 'text/plain; charset=utf-8',
-      'cache-control': 'no-store',
-      'x-accel-buffering': 'no',
-    },
-  });
+  return withSecurityHeaders(
+    new Response(sseToText(stream, workersAiText, cache), {
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-accel-buffering': 'no',
+      },
+    }),
+  );
 }
