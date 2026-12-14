@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 
@@ -17,11 +17,18 @@ export default function LoginForm() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(
     callbackError
-      ? callbackError === 'auth_callback_failed'
-        ? 'Could not complete sign-in. Please try again.'
-        : callbackError
+      ? callbackError === 'pkce_failed'
+        ? 'This sign-in link was opened in a different browser (common with Instagram\'s in-app browser). Please sign in again here on this device, or use email + password below.'
+        : callbackError === 'auth_callback_failed'
+          ? 'Could not complete sign-in. Please try again on this device.'
+          : callbackError
       : null
   );
+  const [inAppBrowser, setInAppBrowser] = useState(false);
+
+  useEffect(() => {
+    if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent)) setInAppBrowser(true);
+  }, []);
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,6 +109,12 @@ export default function LoginForm() {
           Save test attempts, mistake notebook items, and topic analysis. We only store your email.
         </p>
       </div>
+
+      {inAppBrowser && (
+        <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300">
+          You're in Instagram's in-app browser. Google sign-in often fails here — open this site in Chrome or Safari, or use email + password below.
+        </p>
+      )}
 
       <button
         type="button"

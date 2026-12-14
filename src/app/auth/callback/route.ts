@@ -8,10 +8,15 @@ export async function GET(request: Request) {
   const next = searchParams.get('next') ?? '/';
   const safeNext = next.startsWith('/') ? next : '/';
 
+  // Map raw provider/Supabase errors to friendly codes the login page understands.
+  // Never surface PKCE/storage internals to students.
+  const friendlyCode = (raw: string) =>
+    /pkce|code verifier/i.test(raw) ? 'pkce_failed' : 'auth_callback_failed';
+
   if (oauthError) {
     console.error('OAuth callback error param:', oauthError);
     return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(oauthError)}`
+      `${origin}/login?error=${encodeURIComponent(friendlyCode(oauthError))}`
     );
   }
 
@@ -23,11 +28,11 @@ export async function GET(request: Request) {
     }
     console.error('exchangeCodeForSession error:', error.message);
     return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(error.message)}`
+      `${origin}/login?error=${encodeURIComponent(friendlyCode(error.message))}`
     );
   }
 
   return NextResponse.redirect(
-    `${origin}/login?error=${encodeURIComponent('No auth code returned. Check Supabase Redirect URLs.')}`
+    `${origin}/login?error=${encodeURIComponent('auth_callback_failed')}`
   );
 }
