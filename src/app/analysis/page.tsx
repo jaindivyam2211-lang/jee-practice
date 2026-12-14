@@ -62,9 +62,11 @@ export default async function AnalysisPage() {
     if (qErr) throw new Error(qErr.message);
     for (const q of data ?? []) topicOf.set(q.id, q.topic_id);
   }
-  const { data: topicRows } = await supabase.from('topics').select('id, name, units(name, slug, subjects(name, slug))');
+  const [{ data: topicRows }, { data: unitRows }] = await Promise.all([
+    supabase.from('topics').select('id, name, units(name, slug, subjects(name, slug))'),
+    supabase.from('units').select('id, name').in('id', [...new Set(attempts.map((a) => a.unit_id))]),
+  ]);
   const topics = new Map((topicRows ?? []).map((t) => [t.id, t as unknown as TopicInfo]));
-  const { data: unitRows } = await supabase.from('units').select('id, name').in('id', [...new Set(attempts.map((a) => a.unit_id))]);
   const unitName = new Map((unitRows ?? []).map((u) => [u.id, u.name]));
 
   const bySubject = new Map<string, Tally>();

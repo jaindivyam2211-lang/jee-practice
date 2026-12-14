@@ -9,7 +9,8 @@ export async function getUnit(slug: string, unitSlug: string) {
   if (!subject) notFound();
 
   const { data: unitRow, error: unitError } = await supabase
-    .from('units').select('*')
+    .from('units')
+    .select('id, subject_id, unit_number, slug, name, section, description, is_free')
     .eq('subject_id', subject.id).eq('slug', unitSlug).maybeSingle();
   if (unitError) throw new Error(unitError.message);
   if (!unitRow) notFound();

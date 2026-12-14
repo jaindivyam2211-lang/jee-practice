@@ -194,29 +194,29 @@ DROP POLICY IF EXISTS "Users manage own test attempts" ON public.test_attempts;
 CREATE POLICY "Users manage own test attempts"
   ON public.test_attempts FOR ALL
   TO authenticated
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
+  USING ((select auth.uid()) = user_id)
+  WITH CHECK ((select auth.uid()) = user_id);
 
 DROP POLICY IF EXISTS "Users manage own attempt answers" ON public.attempt_answers;
 CREATE POLICY "Users manage own attempt answers"
   ON public.attempt_answers FOR ALL
   TO authenticated
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
+  USING ((select auth.uid()) = user_id)
+  WITH CHECK ((select auth.uid()) = user_id);
 
 DROP POLICY IF EXISTS "Users manage own flashcard progress" ON public.flashcard_progress;
 CREATE POLICY "Users manage own flashcard progress"
   ON public.flashcard_progress FOR ALL
   TO authenticated
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
+  USING ((select auth.uid()) = user_id)
+  WITH CHECK ((select auth.uid()) = user_id);
 
 DROP POLICY IF EXISTS "Users manage own mistake notebook" ON public.mistake_notebook;
 CREATE POLICY "Users manage own mistake notebook"
   ON public.mistake_notebook FOR ALL
   TO authenticated
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
+  USING ((select auth.uid()) = user_id)
+  WITH CHECK ((select auth.uid()) = user_id);
 
 -- 7. Safe summary RPC for checked content counts per unit ("Coming soon" check)
 -- Returns only integer counts; exposes zero question text, answers, or solutions.

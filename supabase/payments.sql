@@ -19,7 +19,7 @@ CREATE INDEX IF NOT EXISTS purchases_user_idx ON public.purchases (user_id, stat
 ALTER TABLE public.purchases ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Users read own purchases" ON public.purchases;
 CREATE POLICY "Users read own purchases"
-  ON public.purchases FOR SELECT TO authenticated USING (auth.uid() = user_id);
+  ON public.purchases FOR SELECT TO authenticated USING ((select auth.uid()) = user_id);
 REVOKE INSERT, UPDATE, DELETE ON public.purchases FROM anon, authenticated;
 -- Server (service_role) must be able to read/write purchases; authenticated reads own rows only (policy above).
 GRANT ALL ON public.purchases TO service_role;
@@ -30,7 +30,7 @@ CREATE OR REPLACE FUNCTION public.has_full_access()
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT EXISTS (
     SELECT 1 FROM public.purchases
-    WHERE user_id = auth.uid() AND pack = 'full' AND status = 'paid'
+    WHERE user_id = (select auth.uid()) AND pack = 'full' AND status = 'paid'
   );
 $$;
 GRANT EXECUTE ON FUNCTION public.has_full_access() TO anon, authenticated;

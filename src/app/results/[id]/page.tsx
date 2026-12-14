@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { finalizeAttempt } from '@/lib/attempts';
 import Markdown from '@/components/Markdown';
-import ExplainWithAI from '@/components/ExplainWithAI';
+import ExplainWithAI from '@/components/ExplainWithAIClient';
 import { aiAvailable } from '@/lib/ai';
 import { ArrowLeft, BookMarked, Check, Minus, X } from 'lucide-react';
 
@@ -29,19 +29,23 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/login');
 
-  let { data: attempt } = await supabase.from('test_attempts').select('*').eq('id', id).maybeSingle();
+  let { data: attempt } = await supabase.from('test_attempts')
+    .select('id, status, expires_at, question_order, test_title, test_kind, score, max_score, correct_count, wrong_count, unattempted_count, unit_id')
+    .eq('id', id).maybeSingle();
   if (!attempt) notFound();
   if (attempt.status === 'in_progress') {
     if (Date.now() <= new Date(attempt.expires_at).getTime()) redirect(`/test/attempt/${id}`);
     await finalizeAttempt(id, user.id);
-    ({ data: attempt } = await supabase.from('test_attempts').select('*').eq('id', id).maybeSingle());
+    ({ data: attempt } = await supabase.from('test_attempts')
+      .select('id, status, expires_at, question_order, test_title, test_kind, score, max_score, correct_count, wrong_count, unattempted_count, unit_id')
+      .eq('id', id).maybeSingle());
     if (!attempt || attempt.status !== 'submitted') throw new Error('Could not score this test. Refresh the page.');
   }
 
   const admin = createAdminClient();
   const [{ data: answers }, { data: qs }, { data: unit }] = await Promise.all([
-    supabase.from('attempt_answers').select('*').eq('attempt_id', id),
-    admin.from('questions').select('*').in('id', attempt.question_order as number[]),
+    supabase.from('attempt_answers').select('id, attempt_id, user_id, question_id, selected_answer, marked_for_review, time_spent_sec, is_correct, marks_awarded, updated_at').eq('attempt_id', id),
+    admin.from('questions').select('id, q_type, question_text, option_a, option_b, option_c, option_d, answer, solution, diagram_url, card_image_url, topic_id, is_out_of_syllabus').in('id', attempt.question_order as number[]),
     supabase.from('units').select('name, slug, subjects(slug)').eq('id', attempt.unit_id).maybeSingle(),
   ]);
   const ans = new Map((answers ?? []).map((a) => [a.question_id, a]));

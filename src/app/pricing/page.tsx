@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getOwnedPacks } from '@/lib/access';
 import { PACKS, priceFor, rupees, type PackId } from '@/lib/pricing';
 import { Check } from 'lucide-react';
-import BuyButton from './BuyButton';
+import BuyButton from '@/components/BuyButtonClient';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Pricing' };

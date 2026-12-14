@@ -35,7 +35,7 @@ export async function startTest(formData: FormData) {
   let seconds = 0;
 
   if (testKind === 'chapter') {
-    const { data: unit } = await admin.from('units').select('*').eq('id', unitId).maybeSingle();
+    const { data: unit } = await admin.from('units').select('id, name').eq('id', unitId).maybeSingle();
     if (!unit) redirect(back);
 
     const { data: open } = await supabase.from('test_attempts').select('id')

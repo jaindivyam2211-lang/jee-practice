@@ -1,18 +1,24 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { preflightTest, startTest, type PreflightResult } from '@/app/test/actions';
 import { createClient } from '@/lib/supabase/client';
 import { Loader2, Check, X } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 const PREFLIGHT_SECONDS = 15;
 
+function getSearchParam(key: string): string {
+  if (typeof window === 'undefined') return '';
+  return new URLSearchParams(window.location.search).get(key) ?? '';
+}
+
 export default function PreflightPage() {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  const kind = (searchParams.get('kind') ?? 'pyq').toLowerCase();
-  const label = searchParams.get('label') ?? '';
+  const [kind, setKind] = useState(getSearchParam('kind').toLowerCase());
+  const [label, setLabel] = useState(getSearchParam('label'));
 
   const [result, setResult] = useState<PreflightResult | null>(null);
   const [left, setLeft] = useState(PREFLIGHT_SECONDS);
