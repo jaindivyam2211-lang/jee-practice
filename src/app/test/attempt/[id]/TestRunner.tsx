@@ -229,7 +229,7 @@ export default function TestRunner({ attemptId, title, expiresAt, serverNow, que
         <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">Answers save automatically · leave and resume from Tests</span>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className={`rounded-full px-3 py-1 font-medium ${SUBJECT_CHIP[q.subject] ?? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'}`}>{q.subject}</span>
@@ -348,7 +348,8 @@ export default function TestRunner({ attemptId, title, expiresAt, serverNow, que
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="submit-title">
           <div className="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900">
             <h2 id="submit-title" className="text-xl font-semibold">Submit test?</h2>
-            <table className="w-full text-sm">
+            <div className="overflow-x-auto">
+            <table className="w-full min-w-[400px] text-[13px] sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-left text-slate-500 dark:border-slate-800">
                   <th className="py-2 pr-2 font-medium">Section</th>
@@ -370,6 +371,7 @@ export default function TestRunner({ attemptId, title, expiresAt, serverNow, que
                 ))}
               </tbody>
             </table>
+            </div>
             <p className="text-sm text-slate-500">
               {counts.notVisited} not visited · {counts.notAnswered} unanswered. Once submitted, answers cannot be changed.
             </p>

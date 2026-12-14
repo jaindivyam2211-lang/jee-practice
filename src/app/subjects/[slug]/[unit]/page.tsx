@@ -43,7 +43,7 @@ export default async function UnitPage({
         <ArrowLeft className="h-3.5 w-3.5" /> {subject.name}
       </Link>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-7">
           <header className="space-y-2 border-b border-slate-200 pb-6 dark:border-slate-800">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">

@@ -48,7 +48,8 @@
   :focus-visible { outline: 2px solid var(--color-sky-600); outline-offset: 2px; }
   ::selection { background: rgb(95 142 102 / .22); }
 
-  h1, h2, h3 { font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  p, li, td, th { overflow-wrap: break-word; }
   body {
     background-image:
       radial-gradient(rgb(117 107 92 / .13) 1px, transparent 1px),

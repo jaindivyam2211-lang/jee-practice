@@ -115,7 +115,7 @@ export default function HomePage() {
             <FileText className="h-4 w-4" /> Famous books library
           </Link>
         </div>
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {SUBJECT_PREVIEW.map(({ slug, name, summary, Icon, tint }, i) => (
             <Link key={slug} href={`/subjects/${slug}`} style={d(i * 90)}
               className={`spot animate-fade-up group flex flex-col justify-between gap-6 rounded-2xl border border-transparent p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-200 hover:shadow-lg ${tint}`}>
@@ -131,7 +131,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         {STEPS.map(([t, b], i) => (
           <div key={t} className="rounded-xl border border-dashed border-slate-300 p-5 transition-colors hover:border-sky-500 dark:border-slate-700 dark:hover:border-sky-600">
             <span className="font-mono-nums font-serif text-3xl text-sky-600 dark:text-sky-400">0{i + 1}</span>

@@ -12,7 +12,7 @@ export default function AttemptLoading() {
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-4">
           <div className="flex items-baseline justify-between gap-4 animate-pulse">
             <h2 className="text-xl font-semibold bg-slate-200 h-8 rounded dark:bg-slate-800" />
@@ -23,7 +23,7 @@ export default function AttemptLoading() {
             <div key={i} className="details-card group rounded-xl border border-slate-200 p-4 transition-shadow open:shadow-sm dark:border-slate-800 dark:bg-slate-900 animate-pulse">
               <div className="mt-4 space-y-4">
                 <div className="h-8 w-full bg-slate-200 rounded dark:bg-slate-800" />
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
                     <div className="h-3 w-full bg-slate-200 rounded dark:bg-slate-800" />
                     <div className="h-3 w-1/2 bg-slate-200 rounded dark:bg-slate-800" />

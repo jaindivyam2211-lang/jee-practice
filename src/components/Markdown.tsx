@@ -20,7 +20,7 @@ function cleanSource(src: string): string {
 
 export default function Markdown({ children }: { children: string }) {
   return (
-    <div className="space-y-4 leading-relaxed [&_.katex-display]:overflow-x-auto [&_.katex-display]:py-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:text-sm [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_td]:border-slate-300 [&_th]:border-slate-300 dark:[&_td]:border-slate-700 dark:[&_th]:border-slate-700">
+    <div className="space-y-4 leading-relaxed [&_.katex-display]:overflow-x-auto [&_.katex-display]:py-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:text-sm [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_td]:border-slate-300 [&_th]:border-slate-300 [&_td]:break-words [&_th]:break-words dark:[&_td]:border-slate-700 dark:[&_th]:border-slate-700">
       <ReactMarkdown
         remarkPlugins={[remarkMath, remarkGfm]}
         rehypePlugins={[rehypeKatex]}

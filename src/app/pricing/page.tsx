@@ -53,7 +53,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </p>
       )}
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {(['pyq', 'full'] as PackId[]).map((id) => {
           const has = owned.includes(id) || (id === 'pyq' && owned.includes('full'));
           const price = priceFor(id, owned);

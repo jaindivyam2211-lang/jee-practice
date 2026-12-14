@@ -119,7 +119,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
         </div>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-4">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-xl font-semibold">Answer review</h2>
@@ -180,7 +180,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
                     </div>
                   )}
 
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
                       <p className="text-xs text-slate-500 dark:text-slate-400">Your answer</p>
                       <p className="mt-0.5 font-medium">

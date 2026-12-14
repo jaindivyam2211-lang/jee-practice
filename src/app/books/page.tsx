@@ -43,9 +43,9 @@ function LinkButton({ link }: { link: LibraryLink }) {
 
 function BookCard({ book }: { book: LibraryBook }) {
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+    <article className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
       <header>
-        <h3 className="font-medium leading-snug text-slate-900 dark:text-slate-100">{book.title}</h3>
+        <h3 className="break-words font-medium leading-snug text-slate-900 dark:text-slate-100">{book.title}</h3>
         <a
           href={book.sourcePage}
           target="_blank"
@@ -116,7 +116,7 @@ export default function BooksPage() {
           <h2 className="text-2xl font-semibold tracking-tight">
             {category} <span className="text-base font-normal text-slate-500 dark:text-slate-400">({byCategory.get(category)?.length ?? 0} books)</span>
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {(byCategory.get(category) ?? []).map((book) => (
               <BookCard key={book.sourcePage} book={book} />
             ))}
@@ -128,7 +128,7 @@ export default function BooksPage() {
         <h2 className="text-2xl font-semibold tracking-tight">
           NCERT <span className="text-base font-normal text-slate-500 dark:text-slate-400">({NCERT_LINKS.length} books)</span>
         </h2>
-        <div className="grid gap-1.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {NCERT_LINKS.map((link) => <LinkButton key={link.url} link={link} />)}
         </div>
       </section>
@@ -136,13 +136,13 @@ export default function BooksPage() {
       <section id="notes" className="scroll-mt-20 space-y-8">
         <div className="space-y-4">
           <h2 className="text-2xl font-semibold tracking-tight">Long Notes — handwritten & class notes</h2>
-          <div className="grid gap-1.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {LONG_NOTES_COLLECTIONS.map((link) => <LinkButton key={link.url + link.label} link={link} />)}
           </div>
         </div>
         <div className="space-y-4">
           <h2 className="text-2xl font-semibold tracking-tight">Short Notes — formula sheets & quick revision</h2>
-          <div className="grid gap-1.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {SHORT_NOTES_COLLECTIONS.map((link) => <LinkButton key={link.url + link.label} link={link} />)}
           </div>
         </div>

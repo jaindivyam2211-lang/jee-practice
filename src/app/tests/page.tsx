@@ -187,7 +187,7 @@ export default async function TestsPage() {
               {year}
               <span className="font-mono-nums text-sm font-normal text-slate-500">{byYear.get(year)!.length} papers</span>
             </h2>
-            <ul className="grid gap-2 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {byYear.get(year)!.map(([label]) => {
                 const kind = /^mock:/i.test(label) ? 'mock' : 'pyq';
                 const clean = label.replace(SET_RULE, '').trim();
@@ -196,7 +196,7 @@ export default async function TestsPage() {
                   <li key={label}
                     className="spot flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900">
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium">{clean}</span>
+                      <span className="block text-sm font-medium leading-snug break-words">{clean}</span>
                       <span className="text-[11px] uppercase tracking-wide text-slate-500">
                         {kind === 'mock' ? 'Mock' : 'PYQ'} · {counts.get(label)} Q
                       </span>
