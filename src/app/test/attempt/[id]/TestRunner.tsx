@@ -246,7 +246,7 @@ export default function TestRunner({ attemptId, title, expiresAt, serverNow, que
               <img src={q.cardImage} alt={`Question ${i + 1}`} loading="eager" decoding="async" className="mx-auto w-full max-w-4xl" />
             </div>
           ) : (
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 text-lg sm:text-base dark:border-slate-800 dark:bg-slate-900">
               {q.text && <Markdown>{q.text}</Markdown>}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {q.diagram && <img src={q.diagram} alt="Question diagram" loading="lazy" decoding="async" className="mt-3 max-w-full rounded bg-white p-2" />}
@@ -345,7 +345,7 @@ export default function TestRunner({ attemptId, title, expiresAt, serverNow, que
       </div>
 
       {confirming && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="submit-title">
           <div className="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900">
             <h2 id="submit-title" className="text-xl font-semibold">Submit test?</h2>
             <table className="w-full text-sm">
