@@ -4,45 +4,30 @@ import { getOwnedPacks } from '@/lib/access';
 import { PACKS, priceFor, rupees, type PackId } from '@/lib/pricing';
 import { Check } from 'lucide-react';
 import BuyButton from '@/components/BuyButtonClient';
-import type { Metadata } from 'next';
+import { pageMetadata, faqSchema, type FaqPair } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = {
-  title: 'JEE Main 2027 Practice Packs — PYQ ₹200 | Full ₹500',
-  description: 'One-time payment, no subscription. PYQ pack ₹200 — all 164 PYQ and mock papers. Full pack ₹500 — everything plus notes, flashcards, and famous books library.',
-  alternates: { canonical: 'https://jee-practice.jee2027.workers.dev/pricing' },
-};
+export const metadata = pageMetadata({
+  title: 'JEE Main 2027 Packs — PYQ ₹200 | Full ₹500',
+  description:
+    'One-time payment, no subscription. PYQ pack ₹200 — all 164 PYQ and mock papers. Full pack ₹500 — everything plus notes, flashcards, and famous books library.',
+  path: '/pricing',
+});
 
-const FAQ_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  'mainEntity': [
-    {
-      '@type': 'Question',
-      'name': 'What is included in the PYQ pack (₹200)?',
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': 'All 164 PYQ and mock papers, full results with answer keys, mistake notebook and analysis.',
-      },
-    },
-    {
-      '@type': 'Question',
-      'name': 'What is included in the Full pack (₹500)?',
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': 'Everything in the PYQ pack, plus long and short notes for every chapter, famous books library, and updates as new content is added.',
-      },
-    },
-    {
-      '@type': 'Question',
-      'name': "Is there a subscription?",
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': 'No. It is a one-time payment with no subscription.',
-      },
-    },
-  ],
-};
+const PRICING_FAQS: FaqPair[] = [
+  {
+    question: 'What is included in the PYQ pack (₹200)?',
+    answer: 'All 164 PYQ and mock papers, full results with answer keys, mistake notebook and analysis.',
+  },
+  {
+    question: 'What is included in the Full pack (₹500)?',
+    answer: 'Everything in the PYQ pack, plus long and short notes for every chapter, famous books library, and updates as new content is added.',
+  },
+  {
+    question: 'Is there a subscription?',
+    answer: 'No. It is a one-time payment with no subscription.',
+  },
+];
 
 const INCLUDES: Record<PackId, string[]> = {
   pyq: ['All 164 PYQ and mock papers', 'Full results with answer keys', 'Mistake notebook and analysis'],
@@ -100,9 +85,20 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <p className="text-sm text-slate-500">
         Payments are processed by Razorpay. See the <Link href="/refund" className="text-sky-700 hover:underline dark:text-sky-300">refund policy</Link>.
       </p>
+
+      <section aria-labelledby="pricing-faq-heading" className="space-y-3">
+        <h2 id="pricing-faq-heading" className="text-xl font-semibold">Frequently asked questions</h2>
+        {PRICING_FAQS.map((f) => (
+          <details key={f.question} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+            <summary className="cursor-pointer font-medium">{f.question}</summary>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.answer}</p>
+          </details>
+        ))}
+      </section>
+
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(PRICING_FAQS)) }}
       />
     </div>
   );

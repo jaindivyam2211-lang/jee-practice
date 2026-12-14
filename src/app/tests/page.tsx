@@ -4,14 +4,26 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { MIN_FULL_TEST_QUESTIONS } from '@/lib/scoring';
 import { Clock, PlayCircle } from 'lucide-react';
 import PreflightStart from './PreflightStart';
-import type { Metadata } from 'next';
+import { pageMetadata, faqSchema, quizSchema, SITE_URL, type FaqPair } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = {
-  title: 'JEE Main Previous Year Papers 2019–2026 | Free Practice Tests',
-  description: 'Practice JEE Main PYQ papers from 2019 to 2026. 75/90 questions per paper as printed. Chapter-wise tagging, answer key, and mistake notebook.',
-  alternates: { canonical: 'https://jee-practice.jee2027.workers.dev/tests' },
-};
+export const metadata = pageMetadata({
+  title: 'JEE Main 2027 Free Mock Test & Shift-Wise PYQs',
+  description:
+    'JEE Main 2027 previous year papers 2019–2026 — free mock tests with 75 or 90 questions per paper, answer keys, and mistake notebook.',
+  path: '/tests',
+});
+
+const TESTS_FAQS: FaqPair[] = [
+  {
+    question: 'How many questions are in each JEE Main paper?',
+    answer: 'JEE Main papers have 75 questions for 2020/2025/2026 and 90 questions for 2019/2021–2024, served exactly as printed.',
+  },
+  {
+    question: 'Are these official PYQ papers?',
+    answer: 'Yes. All papers are previous year JEE Main papers from 2019 to 2026, chapter-wise tagged to the JEE 2027 syllabus.',
+  },
+];
 
 const SET_RULE = /^(mock|pyq):/i;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -130,6 +142,32 @@ export default async function TestsPage() {
       )}
 
       {!sets.length && <p className="text-slate-500">Full mock and PYQ papers are coming soon.</p>}
+
+      <section aria-labelledby="tests-faq-heading" className="space-y-3">
+        <h2 id="tests-faq-heading" className="text-xl font-semibold">Frequently asked questions</h2>
+        {TESTS_FAQS.map((f) => (
+          <details key={f.question} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+            <summary className="cursor-pointer font-medium">{f.question}</summary>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.answer}</p>
+          </details>
+        ))}
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            faqSchema(TESTS_FAQS),
+            quizSchema({
+              name: 'JEE Main 2027 Full Paper Mock Test',
+              url: `${SITE_URL}/tests`,
+              subject: 'Physics, Chemistry and Mathematics',
+              numberOfQuestions: 90,
+              minutes: 180,
+            }),
+          ]),
+        }}
+      />
 
       {years.length > 1 && (
         <nav aria-label="Jump to year" className="flex flex-wrap gap-2">

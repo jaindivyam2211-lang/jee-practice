@@ -2,8 +2,15 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
+export const metadata = pageMetadata({
+  title: 'Analysis | JEE Main 2027 Practice',
+  description: 'Your JEE Main practice test analysis and progress tracking across recent attempts.',
+  path: '/analysis',
+  noindex: true,
+});
 
 type TopicInfo = {
   id: number; name: string;

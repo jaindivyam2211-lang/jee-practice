@@ -2,6 +2,21 @@ import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import TestRunner from './TestRunner';
+import { pageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return pageMetadata({
+    title: 'Test Attempt | JEE Main 2027 Practice',
+    description: 'Your active JEE Main practice test attempt with saved answers and resume support.',
+    path: `/test/attempt/${id}`,
+    noindex: true,
+  });
+}
 
 export default async function AttemptPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

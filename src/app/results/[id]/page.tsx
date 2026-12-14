@@ -7,6 +7,21 @@ import Markdown from '@/components/Markdown';
 import ExplainWithAI from '@/components/ExplainWithAIClient';
 import { aiAvailable } from '@/lib/ai';
 import { ArrowLeft, BookMarked, Check, Minus, X } from 'lucide-react';
+import { pageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return pageMetadata({
+    title: 'Test Results | JEE Main 2027 Practice',
+    description: 'Your JEE Main practice test results with answer review, explanations and analysis.',
+    path: `/results/${id}`,
+    noindex: true,
+  });
+}
 
 type QRow = {
   id: number; q_type: string; question_text: string; option_a: string; option_b: string;

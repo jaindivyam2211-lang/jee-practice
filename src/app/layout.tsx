@@ -5,11 +5,18 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import PointerFx from '@/components/PointerFx';
+import { SITE_URL, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'JEE Main 2027 Practice',
-  description:
-    'Focused JEE Main 2027 practice across Physics, Chemistry, and Mathematics with notes, full PYQ papers, mistake review and analysis.',
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: 'JEE Main 2027 Practice Tests & PYQ Papers',
+    description:
+      'Focused JEE Main 2027 practice across Physics, Chemistry, and Mathematics with notes, full PYQ papers, mistake review and analysis.',
+    path: '/',
+  }),
+  // Google Search Console ownership verification (public token, safe to commit).
+  verification: { google: 'TN1_9rYQvi3mMfG5kuobFwetLSgiVtssnVPN30jf2DY' },
 };
 
 export default function RootLayout({

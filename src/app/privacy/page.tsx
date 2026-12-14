@@ -1,7 +1,12 @@
-import LegalPage from '@/components/LegalPage';
+﻿import LegalPage from '@/components/LegalPage';
 import { SITE } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Privacy Policy' };
+export const metadata = pageMetadata({
+  title: 'Privacy Policy | JEE Main 2027 Practice',
+  description: 'Privacy policy for JEE Main 2027 Practice — what account and test data we store, how Razorpay payments are processed, and your choices.',
+  path: '/privacy',
+});
 
 export default function Privacy() {
   return (
@@ -36,3 +41,4 @@ export default function Privacy() {
     </LegalPage>
   );
 }
+

@@ -3,6 +3,32 @@ import Markdown from '@/components/Markdown';
 import { getUnit, diagramSrc } from '@/lib/unit';
 import { createAdminClient } from '@/lib/supabase/admin';
 import Locked from '@/components/Locked';
+import type { Metadata } from 'next';
+import { pageMetadata, learningResourceSchema, SITE_URL } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; unit: string }>;
+}): Promise<Metadata> {
+  const { slug, unit: unitSlug } = await params;
+  try {
+    const { subject, unit } = await getUnit(slug, unitSlug);
+    return pageMetadata({
+      title: `${unit.name} Notes | JEE Main 2027 ${subject.name}`,
+      description: `${unit.name} study notes for JEE Main 2027 ${subject.name}: key formulas, concepts and short revision points for ${unit.name} chapter practice.`,
+      path: `/subjects/${slug}/${unitSlug}/notes`,
+      type: 'article',
+    });
+  } catch {
+    return pageMetadata({
+      title: 'Chapter Notes | JEE Main 2027 Practice',
+      description: 'JEE Main 2027 chapter notes for Physics, Chemistry and Mathematics with formulas and revision points.',
+      path: `/subjects/${slug}/${unitSlug}/notes`,
+      type: 'article',
+    });
+  }
+}
 
 export default async function NotesPage({
   params,
@@ -10,7 +36,7 @@ export default async function NotesPage({
   params: Promise<{ slug: string; unit: string }>;
 }) {
   const { slug, unit: unitSlug } = await params;
-  const { supabase, unit, topics } = await getUnit(slug, unitSlug);
+  const { supabase, subject, unit, topics } = await getUnit(slug, unitSlug);
 
   const { data: { user } } = await supabase.auth.getUser();
   // Trial unlock (owner request): any signed-in user can read notes; anon only on free units.
@@ -58,6 +84,20 @@ export default async function NotesPage({
           </section>
         );
       })}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            learningResourceSchema({
+              name: `${unit.name} Notes — JEE Main 2027 ${subject.name}`,
+              url: `${SITE_URL}/subjects/${slug}/${unitSlug}/notes`,
+              description: `${unit.name} study notes for JEE Main 2027 ${subject.name}.`,
+              subject: subject.name,
+              chapter: unit.name,
+            }),
+          ),
+        }}
+      />
     </div>
   );
 }

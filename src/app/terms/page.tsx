@@ -1,7 +1,12 @@
-import LegalPage from '@/components/LegalPage';
+﻿import LegalPage from '@/components/LegalPage';
 import { SITE } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Terms and Conditions' };
+export const metadata = pageMetadata({
+  title: 'Terms & Conditions | JEE Main 2027 Practice',
+  description: 'Terms and conditions for using JEE Main 2027 Practice — accounts, one-time packs, acceptable use, refunds and service availability.',
+  path: '/terms',
+});
 
 export default function Terms() {
   return (
@@ -36,3 +41,4 @@ export default function Terms() {
     </LegalPage>
   );
 }
+

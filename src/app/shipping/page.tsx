@@ -1,7 +1,12 @@
-import LegalPage from '@/components/LegalPage';
+﻿import LegalPage from '@/components/LegalPage';
 import { SITE } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Delivery Policy' };
+export const metadata = pageMetadata({
+  title: 'Delivery Policy | JEE Main 2027 Practice',
+  description: 'Delivery policy for JEE Main 2027 Practice digital packs — instant access after payment, email confirmations and download availability.',
+  path: '/shipping',
+});
 
 export default function Shipping() {
   return (
@@ -15,3 +20,4 @@ export default function Shipping() {
     </LegalPage>
   );
 }
+

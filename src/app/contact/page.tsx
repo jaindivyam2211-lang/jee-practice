@@ -1,7 +1,12 @@
-import LegalPage from '@/components/LegalPage';
+﻿import LegalPage from '@/components/LegalPage';
 import { SITE } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Contact' };
+export const metadata = pageMetadata({
+  title: 'Contact | JEE Main 2027 Practice',
+  description: 'Contact JEE Main 2027 Practice for payment help, account issues, refund requests and general questions about packs and tests.',
+  path: '/contact',
+});
 
 export default function Contact() {
   return (
@@ -17,3 +22,4 @@ export default function Contact() {
     </LegalPage>
   );
 }
+

@@ -3,6 +3,41 @@ import { getUnit } from '@/lib/unit';
 import { startTest } from '../../actions';
 import { MARKS_CORRECT, QUESTIONS_PER_TEST, SECONDS_PER_QUESTION } from '@/lib/scoring';
 import { ArrowLeft, PlayCircle, Timer } from 'lucide-react';
+import type { Metadata } from 'next';
+import { pageMetadata, quizSchema, faqSchema, SITE_URL, type FaqPair } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; unit: string }>;
+}): Promise<Metadata> {
+  const { slug, unit: unitSlug } = await params;
+  try {
+    const { subject, unit } = await getUnit(slug, unitSlug);
+    return pageMetadata({
+      title: `${unit.name} Mock Test | JEE Main 2027 ${subject.name}`,
+      description: `Take a timed ${unit.name} chapter mock test for JEE Main 2027 ${subject.name} with random PYQ questions, answer key and instant marking.`,
+      path: `/test/${slug}/${unitSlug}`,
+    });
+  } catch {
+    return pageMetadata({
+      title: 'Chapter Mock Test | JEE Main 2027 Practice',
+      description: 'Take a timed JEE Main 2027 chapter mock test with random PYQ questions and instant marking.',
+      path: `/test/${slug}/${unitSlug}`,
+    });
+  }
+}
+
+const TEST_FAQS: FaqPair[] = [
+  {
+    question: 'How many questions are in this chapter test?',
+    answer: 'Chapter tests draw up to 20 random previous-year questions from the chapter pool and are timed at about 2 minutes 24 seconds per question.',
+  },
+  {
+    question: 'Can I leave and resume this test?',
+    answer: 'Yes. Answers save as you go, so you can leave and resume the same attempt from the Tests page before it expires.',
+  },
+];
 
 export default async function StartTestPage({
   params,
@@ -10,7 +45,7 @@ export default async function StartTestPage({
   params: Promise<{ slug: string; unit: string }>;
 }) {
   const { slug, unit: unitSlug } = await params;
-  const { supabase, unit } = await getUnit(slug, unitSlug);
+  const { supabase, subject, unit } = await getUnit(slug, unitSlug);
   const { data } = await supabase.rpc('get_unit_content_summary');
   const available = (data ?? []).find((s: { unit_id: number }) => s.unit_id === unit.id)?.checked_questions_count ?? 0;
   const n = Math.min(Number(available), QUESTIONS_PER_TEST);
@@ -69,6 +104,33 @@ export default async function StartTestPage({
           )}
         </>
       )}
+
+      <section aria-labelledby="chapter-test-faq-heading" className="space-y-3">
+        <h2 id="chapter-test-faq-heading" className="text-xl font-semibold">Frequently asked questions</h2>
+        {TEST_FAQS.map((f) => (
+          <details key={f.question} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+            <summary className="cursor-pointer font-medium">{f.question}</summary>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.answer}</p>
+          </details>
+        ))}
+      </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            faqSchema(TEST_FAQS),
+            quizSchema({
+              name: `${unit.name} Chapter Test — JEE Main 2027`,
+              url: `${SITE_URL}/test/${slug}/${unitSlug}`,
+              subject: subject.name,
+              chapter: unit.name,
+              numberOfQuestions: n || undefined,
+              minutes: n ? Math.max(1, Math.round((n * SECONDS_PER_QUESTION) / 60)) : undefined,
+            }),
+          ]),
+        }}
+      />
     </div>
   );
 }

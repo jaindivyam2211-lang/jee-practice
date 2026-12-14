@@ -1,7 +1,12 @@
-import LegalPage from '@/components/LegalPage';
+﻿import LegalPage from '@/components/LegalPage';
 import { SITE } from '@/lib/site';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Refund and Cancellation Policy' };
+export const metadata = pageMetadata({
+  title: 'Refund Policy | JEE Main 2027 Practice',
+  description: 'Refund and cancellation policy for JEE Main 2027 Practice packs, including the 7-day refund window and how to request a refund by email.',
+  path: '/refund',
+});
 
 export default function Refund() {
   return (
@@ -25,3 +30,4 @@ export default function Refund() {
     </LegalPage>
   );
 }
+

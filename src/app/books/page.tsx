@@ -7,8 +7,16 @@ import {
   type LibraryBook,
   type LibraryLink,
 } from '@/lib/library';
+import { pageMetadata } from '@/lib/seo';
 
 const CATEGORY_ORDER = ['Physics', 'Chemistry', 'Mathematics', 'PYQ Books', 'Coaching Material'];
+
+export const metadata = pageMetadata({
+  title: 'JEE Famous Books: HC Verma, DC Pandey & More',
+  description:
+    'Famous JEE Main books with Drive links — HC Verma, DC Pandey, Cengage, MS Chauhan, Black Book, NCERT and more, organised by subject.',
+  path: '/books',
+});
 const CATEGORY_IDS: Record<string, string> = {
   Physics: 'physics',
   Chemistry: 'chemistry',

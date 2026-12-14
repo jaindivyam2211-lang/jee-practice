@@ -3,16 +3,18 @@ import { getUnit } from '@/lib/unit';
 import { chapterLinks } from '@/lib/library';
 import { ArrowLeft, ArrowUpRight, BookOpen, ListChecks, PencilRuler } from 'lucide-react';
 import type { Metadata } from 'next';
+import { pageMetadata, quizSchema, SITE_URL } from '@/lib/seo';
+import { QUESTIONS_PER_TEST, SECONDS_PER_QUESTION } from '@/lib/scoring';
 
-export async function metadata({ params }: { params: Promise<{ slug: string; unit: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; unit: string }> }): Promise<Metadata> {
   const { slug, unit: unitSlug } = await params;
   const { subject, unit } = await getUnit(slug, unitSlug);
   if (!subject || !unit) return { title: 'Chapter Not Found' };
-  return {
-    title: `${unit.name} — ${subject.name} Chapter Test | JEE Main 2027`,
-    description: `Practice ${unit.name} questions for JEE Main 2027. Chapter test with answer key and solutions.`,
-    alternates: { canonical: `https://jee-practice.jee2027.workers.dev/subjects/${slug}/${unit.slug}` },
-  };
+  return pageMetadata({
+    title: `${unit.name} Mock Test | JEE Main 2027 ${subject.name}`,
+    description: `Practice ${unit.name} MCQs for JEE Main 2027 with a timed chapter test, answer key, worked solutions where available, and mistake tracking.`,
+    path: `/subjects/${slug}/${unit.slug}`,
+  });
 }
 
 export default async function UnitPage({
@@ -112,6 +114,21 @@ export default async function UnitPage({
             </div>
           </div>
         </aside>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              quizSchema({
+                name: `${unit.name} Chapter Test — JEE Main 2027`,
+                url: `${SITE_URL}${base}`,
+                subject: subject.name,
+                chapter: unit.name,
+                numberOfQuestions: Math.min(questionCount, QUESTIONS_PER_TEST) || undefined,
+                minutes: Math.max(1, Math.round((Math.min(questionCount, QUESTIONS_PER_TEST) * SECONDS_PER_QUESTION) / 60)),
+              }),
+            ),
+          }}
+        />
       </div>
     </div>
   );

@@ -1,13 +1,15 @@
 User-agent: *
 Allow: /
-Allow: /subjects
-Allow: /tests
-Allow: /books
-Allow: /pricing
-Disallow: /test/attempt
-Disallow: /results
+
+# Private / authenticated areas — never index these
+Disallow: /admin
+Disallow: /api/
 Disallow: /login
+Disallow: /analysis
 Disallow: /mistakes
-Disallow: /api
-Disallow: /_next
+Disallow: /results/
+Disallow: /test/attempt/
+Disallow: /tests/preflight
+Disallow: /_next/
+
 Sitemap: https://jee-practice.jee2027.workers.dev/sitemap.xml

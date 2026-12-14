@@ -1,12 +1,20 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PROTECTED_PREFIXES = ['/test', '/results', '/mistakes', '/analysis'];
+// NOTE: '/test' is intentionally NOT protected here. The chapter-test landing
+// page (/test/[slug]/[unit]) is public and indexable, and the attempt page
+// (/test/attempt/[id]) enforces auth server-side itself. Protecting '/test'
+// would also have blocked '/tests' and the public landing pages from crawlers.
+const PROTECTED_PREFIXES = ['/results', '/mistakes', '/analysis'];
 
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
   const { pathname } = request.nextUrl;
-  const isProtected = PROTECTED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  // Segment-boundary match so '/test' protects '/test/...' attempts but NOT the
+  // public '/tests' listing (crawlers and logged-out visitors must reach it).
+  const isProtected = PROTECTED_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
   // Perf: skip the Supabase auth network call on public routes. Protected routes still
   // refresh/validate the session here; public pages use their own server/client auth reads.
   if (!isProtected) return supabaseResponse;

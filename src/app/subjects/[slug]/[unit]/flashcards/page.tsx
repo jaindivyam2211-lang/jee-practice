@@ -3,6 +3,32 @@ import { getUnit } from '@/lib/unit';
 import { createAdminClient } from '@/lib/supabase/admin';
 import Locked from '@/components/Locked';
 import FlashcardDeck from './FlashcardDeck';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; unit: string }>;
+}): Promise<Metadata> {
+  const { slug, unit: unitSlug } = await params;
+  try {
+    const { subject, unit } = await getUnit(slug, unitSlug);
+    return pageMetadata({
+      title: `${unit.name} Flashcards | JEE Main 2027`,
+      description: `${unit.name} flashcards for JEE Main 2027 ${subject.name} revision.`,
+      path: `/subjects/${slug}/${unitSlug}/flashcards`,
+      noindex: true,
+    });
+  } catch {
+    return pageMetadata({
+      title: 'Flashcards | JEE Main 2027 Practice',
+      description: 'JEE Main 2027 chapter flashcards for quick revision.',
+      path: `/subjects/${slug}/${unitSlug}/flashcards`,
+      noindex: true,
+    });
+  }
+}
 
 export default async function FlashcardsPage({
   params,

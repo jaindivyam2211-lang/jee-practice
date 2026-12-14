@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import StudyDesk from '@/components/StudyDesk';
 import { ArrowRight, Atom, Calculator, FlaskConical, FileText } from 'lucide-react';
-import type { Metadata } from 'next';
+import { pageMetadata, websiteSchema, organizationSchema, faqSchema, type FaqPair } from '@/lib/seo';
 
 const SUBJECT_PREVIEW = [
   {
@@ -36,23 +36,27 @@ const STEPS = [
 ];
 const CHIPS = [['F = ma', 'left-0 top-2', '-4deg', '0s'], ['pH', 'right-4 top-0', '5deg', '1.2s'], ['∫ f dx', 'right-0 bottom-6', '-3deg', '2.4s']];
 
-export const metadata: Metadata = {
-  title: 'JEE Main 2027 Practice — Chapter Tests & Previous Year Papers',
-  description: 'Prepare for JEE Main 2027 with chapter-wise tests, previous year papers (2019–2026), mistake notebook, and AI explanations. Physics, Chemistry, Mathematics.',
-  alternates: { canonical: 'https://jee-practice.jee2027.workers.dev/' },
-};
+export const metadata = pageMetadata({
+  title: 'JEE Main 2027 Practice Tests & PYQ Papers',
+  description:
+    'Prepare for JEE Main 2027 with chapter-wise tests, previous year papers (2019–2026), mistake notebook, and AI explanations. Physics, Chemistry, Mathematics.',
+  path: '/',
+});
 
-const ORG_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  'name': 'JEE Main 2027 Practice',
-  'url': 'https://jee-practice.jee2027.workers.dev',
-  'description': 'JEE Main 2027 chapter-wise practice, PYQ papers, and mistake analysis.',
-  'location': {
-    '@type': 'Place',
-    'name': 'New Delhi, Delhi, India',
+const FAQS: FaqPair[] = [
+  {
+    question: 'Which JEE Main papers are included?',
+    answer: '164 full papers from 2019 to 2026 — 75 questions for 2020/2025/2026 and 90 questions for 2019/2021–2024, served exactly as printed.',
   },
-};
+  {
+    question: 'Are questions tagged by chapter?',
+    answer: 'Yes. Card-backed PYQ questions are mapped to the canonical JEE 2027 chapters, and out-of-syllabus questions are flagged.',
+  },
+  {
+    question: 'Do I need an account to practise?',
+    answer: 'Sign in to save attempts, review answers, and use the mistake notebook. Free units can be previewed without paying.',
+  },
+];
 
 export default function HomePage() {
   const d = (n: number) => ({ animationDelay: `${n}ms` });
@@ -118,7 +122,7 @@ export default function HomePage() {
               <div className="space-y-3">
                 <Icon className="h-7 w-7 text-slate-700 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 dark:text-slate-200" />
                 <h3 className="text-xl font-semibold">{name}</h3>
-                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{summary}</p>
+                <p className="text-sm leading-snug text-slate-600 dark:text-slate-400">{summary}</p>
               </div>
               <span className="flex items-center justify-between text-sm font-medium">View chapters
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
@@ -136,9 +140,20 @@ export default function HomePage() {
           </div>
         ))}
       </section>
+
+      <section aria-labelledby="home-faq-heading" className="space-y-3">
+        <h2 id="home-faq-heading" className="text-2xl font-semibold">Frequently asked questions</h2>
+        {FAQS.map((f) => (
+          <details key={f.question} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+            <summary className="cursor-pointer font-medium">{f.question}</summary>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.answer}</p>
+          </details>
+        ))}
+      </section>
+
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteSchema(), organizationSchema(), faqSchema(FAQS)]) }}
       />
     </div>
   );
