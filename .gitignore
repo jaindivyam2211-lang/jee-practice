@@ -45,3 +45,8 @@ __pycache__/
 # Generated paper assets (716 MB — backed up outside git, never commit)
 /public/question-cards/
 /public/mock-papers/
+
+# Launch-video working outputs (regenerable; deliverable MP4s stay local)
+/brag-output-*/
+/canva-launch-kit/
+/jee-main-2027-*.mp4
