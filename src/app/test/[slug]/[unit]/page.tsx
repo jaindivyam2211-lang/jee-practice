@@ -3,6 +3,8 @@ import { getUnit } from '@/lib/unit';
 import { startTest } from '../../actions';
 import { MARKS_CORRECT, QUESTIONS_PER_TEST, SECONDS_PER_QUESTION } from '@/lib/scoring';
 import { ArrowLeft, PlayCircle, Timer } from 'lucide-react';
+import { getOwnedPacks, canTest } from '@/lib/access';
+import Locked from '@/components/Locked';
 import type { Metadata } from 'next';
 import { pageMetadata, quizSchema, faqSchema, SITE_URL, type FaqPair } from '@/lib/seo';
 
@@ -57,6 +59,12 @@ export default async function StartTestPage({
         .eq('unit_id', unit.id).eq('test_kind', 'chapter').eq('status', 'in_progress')
         .gt('expires_at', new Date().toISOString()).limit(1).maybeSingle()
     : { data: null };
+
+  // Chapter tests require a pack (PYQ or Full) unless this is a free unit.
+  const owned = user ? await getOwnedPacks(user.id) : [];
+  if (user && !canTest(owned, !!unit.is_free)) {
+    return <Locked what="Chapter tests" need="any" signedIn back={back} />;
+  }
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">

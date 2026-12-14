@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getUnit } from '@/lib/unit';
 import { chapterLinks } from '@/lib/library';
+import { getOwnedPacks, canStudy, canTest } from '@/lib/access';
 import { ArrowLeft, ArrowUpRight, BookOpen, ListChecks, PencilRuler } from 'lucide-react';
 import type { Metadata } from 'next';
 import { pageMetadata, quizSchema, SITE_URL } from '@/lib/seo';
@@ -30,9 +31,10 @@ export default async function UnitPage({
   const questionCount = Number(row?.checked_questions_count ?? 0);
 
   const { data: { user } } = await supabase.auth.getUser();
-  // Trial unlock: signed-in users get study+test access; anon only on free units.
-  const study = !!user || !!unit.is_free;
-  const test = study;
+  // Pack gating: notes need the Full pack; tests need any pack. Free units stay open to everyone.
+  const owned = user ? await getOwnedPacks(user.id) : [];
+  const study = canStudy(owned, !!unit.is_free);
+  const test = canTest(owned, !!unit.is_free);
   const base = `/subjects/${slug}/${unitSlug}`;
   const lock = (ok: boolean) => (ok ? '' : ' (locked)');
   const res = chapterLinks(subject.name, unit.section ?? '');
@@ -94,6 +96,7 @@ export default async function UnitPage({
             <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               Handwritten class notes and formula sheets collected via JEE Archive. Opens in Google Drive.
             </p>
+            {study ? (
             <div className="mt-4 space-y-2">
               <a href={res.long.url} target="_blank" rel="noopener noreferrer"
                 className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-sm transition-colors hover:border-sky-400 hover:bg-sky-50 dark:border-slate-800 dark:hover:border-sky-700 dark:hover:bg-sky-950/40">
@@ -112,6 +115,14 @@ export default async function UnitPage({
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400" />
               </a>
             </div>
+            ) : (
+              <div className="mt-4 space-y-2">
+                <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  Long and short notes for this chapter unlock with the Full pack (₹500).
+                </p>
+                <Link href="/pricing" className="inline-flex rounded bg-sky-600 px-4 py-2 text-sm text-white">See pricing</Link>
+              </div>
+            )}
           </div>
         </aside>
         <script

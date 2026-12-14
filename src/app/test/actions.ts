@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { finalizeAttempt } from '@/lib/attempts';
+import { getOwnedPacks } from '@/lib/access';
 import { MARKS_CORRECT, QUESTIONS_PER_TEST, SECONDS_PER_QUESTION, MIN_FULL_TEST_QUESTIONS, FULL_TEST_DURATION_SECONDS } from '@/lib/scoring';
 
 async function requireUser() {
@@ -28,6 +29,8 @@ export async function startTest(formData: FormData) {
   const back = String(formData.get('back') ?? '/tests');
   const { supabase, user } = await requireUser();
   const admin = createAdminClient();
+  // Pack gate (server-side, authoritative): tests need a pack unless the unit is free.
+  const owned = await getOwnedPacks(user.id);
 
   let unitId = Number(formData.get('unitId'));
   let order: number[] = [];
@@ -35,8 +38,9 @@ export async function startTest(formData: FormData) {
   let seconds = 0;
 
   if (testKind === 'chapter') {
-    const { data: unit } = await admin.from('units').select('id, name').eq('id', unitId).maybeSingle();
+    const { data: unit } = await admin.from('units').select('id, name, is_free').eq('id', unitId).maybeSingle();
     if (!unit) redirect(back);
+    if (!unit.is_free && owned.length === 0) redirect('/pricing');
 
     const { data: open } = await supabase.from('test_attempts').select('id')
       .eq('unit_id', unitId).eq('test_kind', 'chapter').eq('status', 'in_progress')
@@ -65,6 +69,7 @@ export async function startTest(formData: FormData) {
     // sets out of the list.
     const prefix = testKind === 'mock' ? 'Mock:' : 'PYQ:';
     if (!sourceLabel.toLowerCase().startsWith(prefix.toLowerCase())) redirect('/tests');
+    if (owned.length === 0) redirect('/pricing');
     const { data: qs, error } = await admin.from('questions').select('id, topic_id, external_id')
       .eq('checked', true).eq('year_shift', sourceLabel).order('id');
     if (error) throw new Error(`Test question query failed: ${error.message}`);

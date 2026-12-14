@@ -8,6 +8,9 @@ import {
   type LibraryLink,
 } from '@/lib/library';
 import { pageMetadata } from '@/lib/seo';
+import { createClient } from '@/lib/supabase/server';
+import { getOwnedPacks } from '@/lib/access';
+import Locked from '@/components/Locked';
 
 const CATEGORY_ORDER = ['Physics', 'Chemistry', 'Mathematics', 'PYQ Books', 'Coaching Material'];
 
@@ -73,7 +76,23 @@ function BookCard({ book }: { book: LibraryBook }) {
   );
 }
 
-export default function BooksPage() {
+export default async function BooksPage() {
+  // Famous Books library is part of the Full pack — never render Drive links without it.
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const owned = user ? await getOwnedPacks(user.id) : [];
+  if (!owned.includes('full')) {
+    return (
+      <Locked
+        what="Famous Books"
+        need="full"
+        signedIn={!!user}
+        back="/"
+        message="The famous books library is part of the Full pack (₹500). The PYQ pack (₹200) unlocks all papers, tests, results and the mistake notebook."
+      />
+    );
+  }
+
   const byCategory = new Map<string, LibraryBook[]>();
   for (const book of BOOKS) {
     byCategory.set(book.category, [...(byCategory.get(book.category) ?? []), book]);

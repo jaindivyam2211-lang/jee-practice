@@ -5,8 +5,9 @@ import { chapterLinks } from '@/lib/library';
 import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { getOwnedPacks, canStudy } from '@/lib/access';
 
-type Unit = { id: number; unit_number: number; slug: string; name: string; section: string };
+type Unit = { id: number; unit_number: number; slug: string; name: string; section: string; is_free?: boolean };
 type Summary = {
   unit_id: number;
   checked_notes_count: number;
@@ -43,7 +44,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
   if (!subject) notFound();
 
   const [units, summary] = await Promise.all([
-    supabase.from('units').select('id, unit_number, slug, name, section')
+    supabase.from('units').select('id, unit_number, slug, name, section, is_free')
       .eq('subject_id', subject.id).order('unit_number'),
     supabase.rpc('get_unit_content_summary'),
   ]);
@@ -53,6 +54,10 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
   const counts = new Map(
     ((summary.data ?? []) as Summary[]).map((s) => [s.unit_id, s])
   );
+
+  // External Long/Short Notes links are Full-pack content (or free units only).
+  const { data: { user } } = await supabase.auth.getUser();
+  const owned = user ? await getOwnedPacks(user.id) : [];
   // Show only canonical syllabus chapters that actually have content. Legacy
   // CSV units (blank `section`, "General", "PYQ") stay in the DB for topic
   // mapping but are not chapters a student should browse.
@@ -118,6 +123,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
                       <span className="flex-1 leading-snug">{u.name}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300 opacity-0 transition-opacity group-hover:opacity-100" />
                     </Link>
+                    {canStudy(owned, !!u.is_free) && (
                     <span className="flex shrink-0 gap-1.5">
                       <a href={res.long.url} target="_blank" rel="noopener noreferrer" title={`Long notes: ${res.long.label}`}
                         className="rounded-full border border-slate-300 px-2.5 py-1 text-[11px] font-medium text-slate-600 transition-colors hover:border-sky-500 hover:bg-sky-50 hover:text-sky-800 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-sky-950/50 dark:hover:text-sky-300">
@@ -128,6 +134,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
                         Short Notes
                       </a>
                     </span>
+                    )}
                   </li>
                 );
               })}

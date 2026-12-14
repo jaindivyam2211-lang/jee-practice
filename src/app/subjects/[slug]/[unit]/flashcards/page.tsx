@@ -3,6 +3,7 @@ import { getUnit } from '@/lib/unit';
 import { createAdminClient } from '@/lib/supabase/admin';
 import Locked from '@/components/Locked';
 import FlashcardDeck from './FlashcardDeck';
+import { getOwnedPacks, canStudy } from '@/lib/access';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 
@@ -39,9 +40,10 @@ export default async function FlashcardsPage({
   const { supabase, unit, topics } = await getUnit(slug, unitSlug);
 
   const { data: { user } } = await supabase.auth.getUser();
-  // Trial unlock (owner request): any signed-in user can use flashcards; anon only on free units.
-  if (!user && !unit.is_free) {
-    return <Locked what="Flashcards" need="full" signedIn={false} back={`/subjects/${slug}/${unitSlug}`} />;
+  // Flashcards require the Full pack (or a free unit).
+  const owned = user ? await getOwnedPacks(user.id) : [];
+  if (!canStudy(owned, !!unit.is_free)) {
+    return <Locked what="Flashcards" need="full" signedIn={!!user} back={`/subjects/${slug}/${unitSlug}`} />;
   }
 
   const admin = createAdminClient();
