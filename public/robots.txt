@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /subjects
+Allow: /tests
+Allow: /books
+Allow: /pricing
+Disallow: /test/attempt
+Disallow: /results
+Disallow: /login
+Disallow: /mistakes
+Disallow: /api
+Disallow: /_next
+Sitemap: https://jee-practice.jee2027.workers.dev/sitemap.xml

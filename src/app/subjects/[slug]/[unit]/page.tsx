@@ -2,6 +2,18 @@ import Link from 'next/link';
 import { getUnit } from '@/lib/unit';
 import { chapterLinks } from '@/lib/library';
 import { ArrowLeft, ArrowUpRight, BookOpen, ListChecks, PencilRuler } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export async function metadata({ params }: { params: Promise<{ slug: string; unit: string }> }): Promise<Metadata> {
+  const { slug, unit: unitSlug } = await params;
+  const { subject, unit } = await getUnit(slug, unitSlug);
+  if (!subject || !unit) return { title: 'Chapter Not Found' };
+  return {
+    title: `${unit.name} — ${subject.name} Chapter Test | JEE Main 2027`,
+    description: `Practice ${unit.name} questions for JEE Main 2027. Chapter test with answer key and solutions.`,
+    alternates: { canonical: `https://jee-practice.jee2027.workers.dev/subjects/${slug}/${unit.slug}` },
+  };
+}
 
 export default async function UnitPage({
   params,

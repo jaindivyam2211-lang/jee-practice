@@ -4,9 +4,14 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { MIN_FULL_TEST_QUESTIONS } from '@/lib/scoring';
 import { Clock, PlayCircle } from 'lucide-react';
 import PreflightStart from './PreflightStart';
+import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Tests' };
+export const metadata: Metadata = {
+  title: 'JEE Main Previous Year Papers 2019–2026 | Free Practice Tests',
+  description: 'Practice JEE Main PYQ papers from 2019 to 2026. 75/90 questions per paper as printed. Chapter-wise tagging, answer key, and mistake notebook.',
+  alternates: { canonical: 'https://jee-practice.jee2027.workers.dev/tests' },
+};
 
 const SET_RULE = /^(mock|pyq):/i;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];

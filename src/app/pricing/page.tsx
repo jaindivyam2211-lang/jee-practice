@@ -4,9 +4,45 @@ import { getOwnedPacks } from '@/lib/access';
 import { PACKS, priceFor, rupees, type PackId } from '@/lib/pricing';
 import { Check } from 'lucide-react';
 import BuyButton from '@/components/BuyButtonClient';
+import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Pricing' };
+export const metadata: Metadata = {
+  title: 'JEE Main 2027 Practice Packs — PYQ ₹200 | Full ₹500',
+  description: 'One-time payment, no subscription. PYQ pack ₹200 — all 164 PYQ and mock papers. Full pack ₹500 — everything plus notes, flashcards, and famous books library.',
+  alternates: { canonical: 'https://jee-practice.jee2027.workers.dev/pricing' },
+};
+
+const FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': [
+    {
+      '@type': 'Question',
+      'name': 'What is included in the PYQ pack (₹200)?',
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': 'All 164 PYQ and mock papers, full results with answer keys, mistake notebook and analysis.',
+      },
+    },
+    {
+      '@type': 'Question',
+      'name': 'What is included in the Full pack (₹500)?',
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': 'Everything in the PYQ pack, plus long and short notes for every chapter, famous books library, and updates as new content is added.',
+      },
+    },
+    {
+      '@type': 'Question',
+      'name': "Is there a subscription?",
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': 'No. It is a one-time payment with no subscription.',
+      },
+    },
+  ],
+};
 
 const INCLUDES: Record<PackId, string[]> = {
   pyq: ['All 164 PYQ and mock papers', 'Full results with answer keys', 'Mistake notebook and analysis'],
@@ -64,6 +100,10 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <p className="text-sm text-slate-500">
         Payments are processed by Razorpay. See the <Link href="/refund" className="text-sky-700 hover:underline dark:text-sky-300">refund policy</Link>.
       </p>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+      />
     </div>
   );
 }

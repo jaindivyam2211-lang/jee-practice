@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { chapterLinks } from '@/lib/library';
 import { ArrowUpRight } from 'lucide-react';
+import type { Metadata } from 'next';
 
 type Unit = { id: number; unit_number: number; slug: string; name: string; section: string };
 type Summary = {
@@ -17,6 +18,19 @@ const BLURB: Record<string, string> = {
   Chemistry: 'Physical, inorganic and organic chemistry — chapter tests plus full PYQ papers.',
   Mathematics: 'Algebra, calculus, coordinate geometry, vectors and probability — chapter tests plus full PYQ papers.',
 };
+
+export async function metadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = await createClient();
+  const { data: subject } = await supabase
+    .from('subjects').select('id, name').eq('slug', slug).maybeSingle();
+  if (!subject) return { title: 'Subject Not Found' };
+  return {
+    title: `${subject.name} Chapter Tests — JEE Main 2027`,
+    description: BLURB[subject.name] ?? `Chapter notes and practice for JEE Main 2027 ${subject.name}.`,
+    alternates: { canonical: `https://jee-practice.jee2027.workers.dev/subjects/${slug}` },
+  };
+}
 
 export default async function SubjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

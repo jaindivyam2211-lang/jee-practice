@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import StudyDesk from '@/components/StudyDesk';
 import { ArrowRight, Atom, Calculator, FlaskConical, FileText } from 'lucide-react';
+import type { Metadata } from 'next';
 
 const SUBJECT_PREVIEW = [
   {
@@ -34,6 +35,24 @@ const STEPS = [
   ['Fix', 'Mistakes collected in one notebook.'],
 ];
 const CHIPS = [['F = ma', 'left-0 top-2', '-4deg', '0s'], ['pH', 'right-4 top-0', '5deg', '1.2s'], ['∫ f dx', 'right-0 bottom-6', '-3deg', '2.4s']];
+
+export const metadata: Metadata = {
+  title: 'JEE Main 2027 Practice — Chapter Tests & Previous Year Papers',
+  description: 'Prepare for JEE Main 2027 with chapter-wise tests, previous year papers (2019–2026), mistake notebook, and AI explanations. Physics, Chemistry, Mathematics.',
+  alternates: { canonical: 'https://jee-practice.jee2027.workers.dev/' },
+};
+
+const ORG_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  'name': 'JEE Main 2027 Practice',
+  'url': 'https://jee-practice.jee2027.workers.dev',
+  'description': 'JEE Main 2027 chapter-wise practice, PYQ papers, and mistake analysis.',
+  'location': {
+    '@type': 'Place',
+    'name': 'New Delhi, Delhi, India',
+  },
+};
 
 export default function HomePage() {
   const d = (n: number) => ({ animationDelay: `${n}ms` });
@@ -117,6 +136,10 @@ export default function HomePage() {
           </div>
         ))}
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_SCHEMA) }}
+      />
     </div>
   );
 }
